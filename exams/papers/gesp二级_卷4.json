@@ -633,7 +633,7 @@
       "uid": "q26",
       "gradable": false,
       "html": "<p><strong>试题名称：特殊数计数</strong></p>\n<blockquote>\n<p>时间限制：1.0 s | 内存限制：512.0 MB</p>\n</blockquote>\n<p>给定两个正整数 L 和 R，请统计 L 到 R 之间（包含 L 和 R）满足以下两个条件的整数个数：</p>\n<ol>\n<li>个位数字是奇数；</li>\n<li>各个数位上的数字之和能被 7 整除。</li>\n</ol>\n<p><strong>输入格式</strong><br />\n一行，两个正整数 L 和 R（1 ≤ L ≤ R ≤ 1000000），中间用一个空格隔开。</p>\n<p><strong>输出格式</strong><br />\n一行，一个整数，表示满足条件的数的个数。</p>\n<p><strong>样例输入 #1</strong></p>\n<pre><code>1 50\n</code></pre>\n<p><strong>样例输出 #1</strong></p>\n<pre><code>3\n</code></pre>\n<p><strong>样例输入 #2</strong></p>\n<pre><code>1 100\n</code></pre>\n<p><strong>样例输出 #2</strong></p>\n<pre><code>7\n</code></pre>\n<p><strong>说明/提示</strong><br />\n例如 7 的个位是奇数，数位和为 7，能被 7 整除，满足条件；14 的数位和也是 7，但个位是偶数，不满足条件。</p>\n",
-      "explanation_html": "<p><strong>参考程序</strong></p>\n<pre><code class=\"language-cpp\">#include &lt;bits/stdc++.h&gt;\nusing namespace std;\nint main() {\n    int L, R;\n    cin &gt;&gt; L &gt;&gt; R;\n    int cnt = 0;\n    for (int i = L; i &lt;= R; i++) {\n        if ((i % 10) % 2 == 0) continue;\n        int t = i, s = 0;\n        while (t &gt; 0) {\n            s += t % 10;\n            t /= 10;\n        }\n        if (s % 7 == 0) cnt++;\n    }\n    cout &lt;&lt; cnt;\n    return 0;\n}\n</code></pre>\n<p>枚举 L 到 R 的每个数：先用 <code>i % 10</code> 判断个位是否为奇数，再用循环反复取个位、去个位求数位和，判断数位和能否被 7 整除。R 最大为 1000000，逐个枚举足够快。注意求数位和时要用临时变量 t，不能破坏正在枚举的 i。</p>\n"
+      "explanation_html": "<p>枚举 L 到 R 的每个数：先用 <code>i % 10</code> 判断个位是否为奇数，再用循环反复取个位、去个位求数位和，判断数位和能否被 7 整除。R 最大为 1000000，逐个枚举足够快。注意求数位和时要用临时变量 t，不能破坏正在枚举的 i。</p>"
     },
     {
       "type": "program",
@@ -646,7 +646,7 @@
       "uid": "q27",
       "gradable": false,
       "html": "<p><strong>试题名称：边框与对角线</strong></p>\n<blockquote>\n<p>时间限制：1.0 s | 内存限制：512.0 MB</p>\n</blockquote>\n<p>输入一个奇数 n，请输出一个 n 行 n 列的字符图案：位于边框上（第一行、最后一行、第一列或最后一列）或位于两条对角线上的位置输出字符 <code>#</code>，其余位置输出字符 <code>.</code>。</p>\n<p><strong>输入格式</strong><br />\n一行，一个奇数 n（3 ≤ n ≤ 51）。</p>\n<p><strong>输出格式</strong><br />\n共 n 行，每行 n 个字符，字符之间没有空格。</p>\n<p><strong>样例输入 #1</strong></p>\n<pre><code>5\n</code></pre>\n<p><strong>样例输出 #1</strong></p>\n<pre><code>#####\n##.##\n#.#.#\n##.##\n#####\n</code></pre>\n<p><strong>样例输入 #2</strong></p>\n<pre><code>3\n</code></pre>\n<p><strong>样例输出 #2</strong></p>\n<pre><code>###\n###\n###\n</code></pre>\n<p><strong>说明/提示</strong><br />\n用 i 表示行号、j 表示列号（都从 1 开始）：边框满足 i==1 或 i==n 或 j==1 或 j==n；主对角线满足 i==j；副对角线满足 i+j==n+1。</p>\n",
-      "explanation_html": "<p><strong>参考程序</strong></p>\n<pre><code class=\"language-cpp\">#include &lt;bits/stdc++.h&gt;\nusing namespace std;\nint main() {\n    int n;\n    cin &gt;&gt; n;\n    for (int i = 1; i &lt;= n; i++) {\n        for (int j = 1; j &lt;= n; j++) {\n            if (i == 1 || i == n || j == 1 || j == n || i == j || i + j == n + 1)\n                cout &lt;&lt; &#x27;#&#x27;;\n            else\n                cout &lt;&lt; &#x27;.&#x27;;\n        }\n        cout &lt;&lt; endl;\n    }\n    return 0;\n}\n</code></pre>\n<p>双重循环枚举每个位置 (i, j)：只要满足边框条件（i==1、i==n、j==1、j==n 之一）或对角线条件（i==j 或 i+j==n+1）就输出 #，否则输出 .。每行输出完要换行。</p>\n"
+      "explanation_html": "<p>双重循环枚举每个位置 (i, j)：只要满足边框条件（i==1、i==n、j==1、j==n 之一）或对角线条件（i==j 或 i+j==n+1）就输出 #，否则输出 .。每行输出完要换行。</p>"
     }
   ],
   "id": "gesp二级_卷4",

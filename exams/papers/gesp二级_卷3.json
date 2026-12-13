@@ -633,7 +633,7 @@
       "uid": "q26",
       "gradable": false,
       "html": "<p><strong>试题名称：能被 3 整除的数</strong></p>\n<blockquote>\n<p>时间限制：1.0 s | 内存限制：512.0 MB</p>\n</blockquote>\n<p>输入一个正整数 n，请统计 1 到 n 之间（包含 1 和 n）能被 3 整除的数的个数，以及这些数的和。</p>\n<p><strong>输入格式</strong><br />\n一行，一个正整数 n（1 ≤ n ≤ 1000）。</p>\n<p><strong>输出格式</strong><br />\n一行，两个整数，分别表示个数与和，中间用一个空格隔开。</p>\n<p><strong>样例输入 #1</strong></p>\n<pre><code>10\n</code></pre>\n<p><strong>样例输出 #1</strong></p>\n<pre><code>3 18\n</code></pre>\n<p><strong>说明/提示</strong><br />\n1~10 中能被 3 整除的是 3、6、9，共 3 个，和为 18。</p>\n",
-      "explanation_html": "<p><strong>参考程序</strong></p>\n<pre><code class=\"language-cpp\">#include &lt;bits/stdc++.h&gt;\nusing namespace std;\nint main() {\n    int n, cnt = 0, sum = 0;\n    cin &gt;&gt; n;\n    for (int i = 1; i &lt;= n; i++) {\n        if (i % 3 == 0) { cnt++; sum += i; }\n    }\n    cout &lt;&lt; cnt &lt;&lt; &quot; &quot; &lt;&lt; sum;\n    return 0;\n}\n</code></pre>\n<p>循环枚举 1~n，用 i%3==0 筛选，同时计数与求和。</p>\n"
+      "explanation_html": "<p>循环枚举 1~n，用 i%3==0 筛选，同时计数与求和。</p>"
     },
     {
       "type": "program",
@@ -646,7 +646,7 @@
       "uid": "q27",
       "gradable": false,
       "html": "<p><strong>试题名称：数字三角形</strong></p>\n<blockquote>\n<p>时间限制：1.0 s | 内存限制：512.0 MB</p>\n</blockquote>\n<p>输入一个正整数 n，请输出一个 n 行的数字三角形：第 i 行输出 i 个数字 i，数字之间用一个空格隔开（行末不要有多余空格）。</p>\n<p><strong>输入格式</strong><br />\n一行，一个正整数 n（1 ≤ n ≤ 9）。</p>\n<p><strong>输出格式</strong><br />\n共 n 行，第 i 行有 i 个数字 i。</p>\n<p><strong>样例输入 #1</strong></p>\n<pre><code>4\n</code></pre>\n<p><strong>样例输出 #1</strong></p>\n<pre><code>1\n2 2\n3 3 3\n4 4 4 4\n</code></pre>\n<p><strong>说明/提示</strong><br />\n外层循环控制行数，内层循环控制每行输出的个数。</p>\n",
-      "explanation_html": "<p><strong>参考程序</strong></p>\n<pre><code class=\"language-cpp\">#include &lt;bits/stdc++.h&gt;\nusing namespace std;\nint main() {\n    int n;\n    cin &gt;&gt; n;\n    for (int i = 1; i &lt;= n; i++) {\n        for (int j = 1; j &lt;= i; j++) {\n            if (j &gt; 1) cout &lt;&lt; &quot; &quot;;\n            cout &lt;&lt; i;\n        }\n        cout &lt;&lt; endl;\n    }\n    return 0;\n}\n</code></pre>\n<p>外层控制行号 i，内层输出 i 个数字 i，注意空格位置。</p>\n"
+      "explanation_html": "<p>外层控制行号 i，内层输出 i 个数字 i，注意空格位置。</p>"
     }
   ],
   "id": "gesp二级_卷3",
