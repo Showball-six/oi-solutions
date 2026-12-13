@@ -1,0 +1,656 @@
+{
+  "title": "GESP C++ 二级 模拟卷4",
+  "category": "GESP",
+  "level": "2",
+  "date": "2026-12",
+  "time_limit": 90,
+  "total_score": 100,
+  "description": "GESP C++ 二级模拟卷4（流程图、ASCII编码、嵌套循环、break与continue、数学函数）",
+  "questions": [
+    {
+      "type": "choice",
+      "id": 1,
+      "score": 2.0,
+      "answer": "C",
+      "content": "下列设备中，属于输出设备的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "键盘",
+          "html": "<p>键盘</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "鼠标",
+          "html": "<p>鼠标</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "显示器",
+          "html": "<p>显示器</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "扫描仪",
+          "html": "<p>扫描仪</p>\n"
+        }
+      ],
+      "uid": "q1",
+      "gradable": true,
+      "html": "<p>下列设备中，属于输出设备的是（ ）。</p>\n",
+      "explanation_html": "<p>显示器把信息呈现给用户，是输出设备。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 2,
+      "score": 2.0,
+      "answer": "B",
+      "content": "关于只读存储器（ROM），下列说法正确的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "断电后数据丢失",
+          "html": "<p>断电后数据丢失</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "通常用于存放开机启动程序",
+          "html": "<p>通常用于存放开机启动程序</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "可以随意写入数据",
+          "html": "<p>可以随意写入数据</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "就是我们常说的内存条",
+          "html": "<p>就是我们常说的内存条</p>\n"
+        }
+      ],
+      "uid": "q2",
+      "gradable": true,
+      "html": "<p>关于只读存储器（ROM），下列说法正确的是（ ）。</p>\n",
+      "explanation_html": "<p>ROM 断电不丢失，常存放固件/启动程序；内存条是 RAM。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 3,
+      "score": 2.0,
+      "answer": "C",
+      "content": "下列关于 IP 地址的说法，正确的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "IP 地址就是域名",
+          "html": "<p>IP 地址就是域名</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "同一局域网中两台电脑可以有相同 IP",
+          "html": "<p>同一局域网中两台电脑可以有相同 IP</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "IP 地址用于标识网络中的设备",
+          "html": "<p>IP 地址用于标识网络中的设备</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "IP 地址只能由字母组成",
+          "html": "<p>IP 地址只能由字母组成</p>\n"
+        }
+      ],
+      "uid": "q3",
+      "gradable": true,
+      "html": "<p>下列关于 IP 地址的说法，正确的是（ ）。</p>\n",
+      "explanation_html": "<p>IP 地址标识网络设备；域名需解析为 IP；同一网络内 IP 不能重复。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 4,
+      "score": 2.0,
+      "answer": "B",
+      "content": "高级语言程序要被计算机执行，通常需要先（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "打印出来",
+          "html": "<p>打印出来</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "编译或解释成机器语言",
+          "html": "<p>编译或解释成机器语言</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "改成汇编语言保存",
+          "html": "<p>改成汇编语言保存</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "存入 ROM",
+          "html": "<p>存入 ROM</p>\n"
+        }
+      ],
+      "uid": "q4",
+      "gradable": true,
+      "html": "<p>高级语言程序要被计算机执行，通常需要先（ ）。</p>\n",
+      "explanation_html": "<p>高级语言需经编译或解释转换为机器语言才能执行。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 5,
+      "score": 2.0,
+      "answer": "C",
+      "content": "字符 '0' 的 ASCII 码是 48，则字符 '5' 的 ASCII 码是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "5",
+          "html": "<p>5</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "50",
+          "html": "<p>50</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "53",
+          "html": "<p>53</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "55",
+          "html": "<p>55</p>\n"
+        }
+      ],
+      "uid": "q5",
+      "gradable": true,
+      "html": "<p>字符 &#x27;0&#x27; 的 ASCII 码是 48，则字符 &#x27;5&#x27; 的 ASCII 码是（ ）。</p>\n",
+      "explanation_html": "<p>数字字符连续排列，&#x27;5&#x27; = 48 + 5 = 53。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 6,
+      "score": 2.0,
+      "answer": "B",
+      "content": "已知 char c = 'B'; 执行 cout << char(c + 2); 输出的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "68",
+          "html": "<p>68</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "D",
+          "html": "<p>D</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "B2",
+          "html": "<p>B2</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "C",
+          "html": "<p>C</p>\n"
+        }
+      ],
+      "uid": "q6",
+      "gradable": true,
+      "html": "<p>已知 char c = &#x27;B&#x27;; 执行 cout &lt;&lt; char(c + 2); 输出的是（ ）。</p>\n",
+      "explanation_html": "<p>&#x27;B&#x27;+2 对应 &#x27;D&#x27; 的编码，强制转换为 char 后输出字符 D。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 7,
+      "score": 2.0,
+      "answer": "C",
+      "content": "执行 int a = 3.9; 后，a 的值是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "3.9",
+          "html": "<p>3.9</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "html": "<p>4</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "html": "<p>3</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "html": "<p>0</p>\n"
+        }
+      ],
+      "uid": "q7",
+      "gradable": true,
+      "html": "<p>执行 int a = 3.9; 后，a 的值是（ ）。</p>\n",
+      "explanation_html": "<p>浮点数赋给 int 时截断小数部分，不四舍五入。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 8,
+      "score": 2.0,
+      "answer": "A",
+      "content": "表达式 10 % 3 + 10 / 3 的值是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "4",
+          "html": "<p>4</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "5",
+          "html": "<p>5</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "html": "<p>6</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "3",
+          "html": "<p>3</p>\n"
+        }
+      ],
+      "uid": "q8",
+      "gradable": true,
+      "html": "<p>表达式 10 % 3 + 10 / 3 的值是（ ）。</p>\n",
+      "explanation_html": "<p>10%3=1，10/3=3（整除），和为 4。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 9,
+      "score": 2.0,
+      "answer": "C",
+      "content": "下列代码段的输出是（ ）。\n\n```cpp\nint x = 7;\nif (x % 2 == 0) cout << \"even\";\nelse if (x % 3 == 0) cout << \"three\";\nelse cout << \"other\";\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "even",
+          "html": "<p>even</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "three",
+          "html": "<p>three</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "other",
+          "html": "<p>other</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "无输出",
+          "html": "<p>无输出</p>\n"
+        }
+      ],
+      "uid": "q9",
+      "gradable": true,
+      "html": "<p>下列代码段的输出是（ ）。</p>\n<pre><code class=\"language-cpp\">int x = 7;\nif (x % 2 == 0) cout &lt;&lt; &quot;even&quot;;\nelse if (x % 3 == 0) cout &lt;&lt; &quot;three&quot;;\nelse cout &lt;&lt; &quot;other&quot;;\n</code></pre>\n",
+      "explanation_html": "<p>7 不是偶数，也不能被 3 整除，执行 else 分支。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 10,
+      "score": 2.0,
+      "answer": "D",
+      "content": "下列代码段的输出是（ ）。\n\n```cpp\nint s = 1;\nfor (int i = 1; i <= 4; i++) s *= i;\ncout << s;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "10",
+          "html": "<p>10</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "12",
+          "html": "<p>12</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "20",
+          "html": "<p>20</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "24",
+          "html": "<p>24</p>\n"
+        }
+      ],
+      "uid": "q10",
+      "gradable": true,
+      "html": "<p>下列代码段的输出是（ ）。</p>\n<pre><code class=\"language-cpp\">int s = 1;\nfor (int i = 1; i &lt;= 4; i++) s *= i;\ncout &lt;&lt; s;\n</code></pre>\n",
+      "explanation_html": "<p>s = 1×1×2×3×4 = 24。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 11,
+      "score": 2.0,
+      "answer": "A",
+      "content": "下列代码段的输出是（ ）。\n\n```cpp\nint i = 1;\ndo { cout << i << \" \"; i++; } while (i <= 3);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 2 3",
+          "html": "<p>1 2 3</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "2 3",
+          "html": "<p>2 3</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "1 2 3 4",
+          "html": "<p>1 2 3 4</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "无输出",
+          "html": "<p>无输出</p>\n"
+        }
+      ],
+      "uid": "q11",
+      "gradable": true,
+      "html": "<p>下列代码段的输出是（ ）。</p>\n<pre><code class=\"language-cpp\">int i = 1;\ndo { cout &lt;&lt; i &lt;&lt; &quot; &quot;; i++; } while (i &lt;= 3);\n</code></pre>\n",
+      "explanation_html": "<p>do-while 先执行后判断，依次输出 1、2、3。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 12,
+      "score": 2.0,
+      "answer": "B",
+      "content": "下列代码段中 cout 执行的次数是（ ）。\n\n```cpp\nfor (int i = 0; i < 3; i++)\n  for (int j = 0; j < 4; j++)\n    cout << \"*\";\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "7 次",
+          "html": "<p>7 次</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "12 次",
+          "html": "<p>12 次</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "16 次",
+          "html": "<p>16 次</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "3 次",
+          "html": "<p>3 次</p>\n"
+        }
+      ],
+      "uid": "q12",
+      "gradable": true,
+      "html": "<p>下列代码段中 cout 执行的次数是（ ）。</p>\n<pre><code class=\"language-cpp\">for (int i = 0; i &lt; 3; i++)\n  for (int j = 0; j &lt; 4; j++)\n    cout &lt;&lt; &quot;*&quot;;\n</code></pre>\n",
+      "explanation_html": "<p>外层 3 次 × 内层 4 次 = 12 次。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 13,
+      "score": 2.0,
+      "answer": "B",
+      "content": "在 C++ 中，abs(-6) 与 pow(2, 3) 的值分别是（ ）。（已包含 cmath）",
+      "options": [
+        {
+          "key": "A",
+          "text": "-6 和 6",
+          "html": "<p>-6 和 6</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "6 和 8",
+          "html": "<p>6 和 8</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "6 和 6",
+          "html": "<p>6 和 6</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "-6 和 8",
+          "html": "<p>-6 和 8</p>\n"
+        }
+      ],
+      "uid": "q13",
+      "gradable": true,
+      "html": "<p>在 C++ 中，abs(-6) 与 pow(2, 3) 的值分别是（ ）。（已包含 cmath）</p>\n",
+      "explanation_html": "<p>abs 取绝对值，pow(2,3)=2 的 3 次方=8。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 14,
+      "score": 2.0,
+      "answer": "A",
+      "content": "下列代码段的输出是（ ）。\n\n```cpp\nfor (int i = 1; i <= 6; i++) {\n  if (i == 3) continue;\n  if (i == 5) break;\n  cout << i << \" \";\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 2 4",
+          "html": "<p>1 2 4</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "1 2 3 4",
+          "html": "<p>1 2 3 4</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "1 2",
+          "html": "<p>1 2</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "1 2 4 5 6",
+          "html": "<p>1 2 4 5 6</p>\n"
+        }
+      ],
+      "uid": "q14",
+      "gradable": true,
+      "html": "<p>下列代码段的输出是（ ）。</p>\n<pre><code class=\"language-cpp\">for (int i = 1; i &lt;= 6; i++) {\n  if (i == 3) continue;\n  if (i == 5) break;\n  cout &lt;&lt; i &lt;&lt; &quot; &quot;;\n}\n</code></pre>\n",
+      "explanation_html": "<p>i=3 时跳过本轮，i=5 时结束循环，输出 1、2、4。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 15,
+      "score": 2.0,
+      "answer": "C",
+      "content": "下列代码段的输出是（ ）。\n\n```cpp\nint a = 12, b = 18;\nwhile (b != 0) { int t = a % b; a = b; b = t; }\ncout << a;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "html": "<p>2</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "html": "<p>3</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "html": "<p>6</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "9",
+          "html": "<p>9</p>\n"
+        }
+      ],
+      "uid": "q15",
+      "gradable": true,
+      "html": "<p>下列代码段的输出是（ ）。</p>\n<pre><code class=\"language-cpp\">int a = 12, b = 18;\nwhile (b != 0) { int t = a % b; a = b; b = t; }\ncout &lt;&lt; a;\n</code></pre>\n",
+      "explanation_html": "<p>这是辗转相除法求最大公约数，12 与 18 的最大公约数是 6。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 16,
+      "score": 2.0,
+      "answer": "True",
+      "content": "只读存储器（ROM）中的数据在断电后不会丢失。",
+      "uid": "q16",
+      "gradable": true,
+      "html": "<p>只读存储器（ROM）中的数据在断电后不会丢失。</p>\n",
+      "options": [],
+      "explanation_html": "<p>ROM 是非易失性存储器，常用来存放开机程序等。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 17,
+      "score": 2.0,
+      "answer": "False",
+      "content": "同一局域网内的两台电脑可以使用相同的 IP 地址上网。",
+      "uid": "q17",
+      "gradable": true,
+      "html": "<p>同一局域网内的两台电脑可以使用相同的 IP 地址上网。</p>\n",
+      "options": [],
+      "explanation_html": "<p>同一网络内 IP 地址不能重复，否则会冲突、无法正常通信。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 18,
+      "score": 2.0,
+      "answer": "False",
+      "content": "流程图中，菱形框表示输入和输出。",
+      "uid": "q18",
+      "gradable": true,
+      "html": "<p>流程图中，菱形框表示输入和输出。</p>\n",
+      "options": [],
+      "explanation_html": "<p>菱形表示判断（条件分支），平行四边形才表示输入/输出。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 19,
+      "score": 2.0,
+      "answer": "True",
+      "content": "大写字母 'Z' 的 ASCII 码是 90。",
+      "uid": "q19",
+      "gradable": true,
+      "html": "<p>大写字母 &#x27;Z&#x27; 的 ASCII 码是 90。</p>\n",
+      "options": [],
+      "explanation_html": "<p>&#x27;A&#x27; 是 65，&#x27;Z&#x27; 是第 26 个字母，65 + 25 = 90。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 20,
+      "score": 2.0,
+      "answer": "False",
+      "content": "执行 double d = 7 / 2; 后，d 的值是 3.5。",
+      "uid": "q20",
+      "gradable": true,
+      "html": "<p>执行 double d = 7 / 2; 后，d 的值是 3.5。</p>\n",
+      "options": [],
+      "explanation_html": "<p>7 / 2 是整数除法，先算出 3，再赋给 d，d 的值是 3.0。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 21,
+      "score": 2.0,
+      "answer": "True",
+      "content": "for (int i = 1; i <= 10; i += 2) 的循环体共执行 5 次。",
+      "uid": "q21",
+      "gradable": true,
+      "html": "<p>for (int i = 1; i &lt;= 10; i += 2) 的循环体共执行 5 次。</p>\n",
+      "options": [],
+      "explanation_html": "<p>i 依次取 1、3、5、7、9，共 5 次。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 22,
+      "score": 2.0,
+      "answer": "True",
+      "content": "break 语句可以跳出当前所在的循环。",
+      "uid": "q22",
+      "gradable": true,
+      "html": "<p>break 语句可以跳出当前所在的循环。</p>\n",
+      "options": [],
+      "explanation_html": "<p>break 立即结束当前循环，继续执行循环后面的语句。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 23,
+      "score": 2.0,
+      "answer": "False",
+      "content": "continue 语句会结束整个循环。",
+      "uid": "q23",
+      "gradable": true,
+      "html": "<p>continue 语句会结束整个循环。</p>\n",
+      "options": [],
+      "explanation_html": "<p>continue 只是跳过本轮剩余语句，进入下一轮判断，并不结束循环。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 24,
+      "score": 2.0,
+      "answer": "False",
+      "content": "floor(-1.5) 的值是 -1。",
+      "uid": "q24",
+      "gradable": true,
+      "html": "<p>floor(-1.5) 的值是 -1。</p>\n",
+      "options": [],
+      "explanation_html": "<p>floor 是向下取整，不大于 -1.5 的最大整数是 -2。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 25,
+      "score": 2.0,
+      "answer": "True",
+      "content": "执行 int a = 3; a = a + 1; 后，a 的值是 4。",
+      "uid": "q25",
+      "gradable": true,
+      "html": "<p>执行 int a = 3; a = a + 1; 后，a 的值是 4。</p>\n",
+      "options": [],
+      "explanation_html": "<p>先算右边 a + 1 = 4，再赋给 a。</p>\n"
+    },
+    {
+      "type": "program",
+      "id": 26,
+      "score": 25.0,
+      "answer": "",
+      "content": "**试题名称：成绩统计**\n\n> 时间限制：1.0 s | 内存限制：512.0 MB\n\n老师录入了 n 名学生的成绩（整数）。请统计及格（≥60 分）的人数和优秀（≥90 分）的人数。\n\n**输入格式**\n第一行一个正整数 n（1 ≤ n ≤ 100）；第二行 n 个整数，表示每名学生的成绩（0~100）。\n\n**输出格式**\n一行，两个整数，分别表示及格人数与优秀人数，中间用一个空格隔开。\n\n**样例输入 #1**\n```\n5\n55 60 88 90 100\n```\n\n**样例输出 #1**\n```\n4 2\n```\n\n**说明/提示**\n及格的有 60、88、90、100 共 4 人；优秀的有 90、100 共 2 人。",
+      "options": [],
+      "section": "GESP 编程操作题",
+      "uid": "q26",
+      "gradable": false,
+      "html": "<p><strong>试题名称：成绩统计</strong></p>\n<blockquote>\n<p>时间限制：1.0 s | 内存限制：512.0 MB</p>\n</blockquote>\n<p>老师录入了 n 名学生的成绩（整数）。请统计及格（≥60 分）的人数和优秀（≥90 分）的人数。</p>\n<p><strong>输入格式</strong><br />\n第一行一个正整数 n（1 ≤ n ≤ 100）；第二行 n 个整数，表示每名学生的成绩（0~100）。</p>\n<p><strong>输出格式</strong><br />\n一行，两个整数，分别表示及格人数与优秀人数，中间用一个空格隔开。</p>\n<p><strong>样例输入 #1</strong></p>\n<pre><code>5\n55 60 88 90 100\n</code></pre>\n<p><strong>样例输出 #1</strong></p>\n<pre><code>4 2\n</code></pre>\n<p><strong>说明/提示</strong><br />\n及格的有 60、88、90、100 共 4 人；优秀的有 90、100 共 2 人。</p>\n",
+      "explanation_html": "<p><strong>参考程序</strong></p>\n<pre><code class=\"language-cpp\">#include &lt;bits/stdc++.h&gt;\nusing namespace std;\nint main() {\n    int n, pass = 0, good = 0;\n    cin &gt;&gt; n;\n    for (int i = 0; i &lt; n; i++) {\n        int x; cin &gt;&gt; x;\n        if (x &gt;= 60) pass++;\n        if (x &gt;= 90) good++;\n    }\n    cout &lt;&lt; pass &lt;&lt; &quot; &quot; &lt;&lt; good;\n    return 0;\n}\n</code></pre>\n<p>边读边统计，不需要数组；两个 if 独立判断，优秀同时也算及格。</p>\n"
+    },
+    {
+      "type": "program",
+      "id": 27,
+      "score": 25.0,
+      "answer": "",
+      "content": "**试题名称：n 以内的质数**\n\n> 时间限制：1.0 s | 内存限制：512.0 MB\n\n输入一个正整数 n，请输出 2 到 n 之间（包含 2 和 n）的所有质数。质数是指大于 1、且只能被 1 和它本身整除的整数。\n\n**输入格式**\n一行，一个正整数 n（2 ≤ n ≤ 100）。\n\n**输出格式**\n一行，输出所有质数，数字之间用一个空格隔开。\n\n**样例输入 #1**\n```\n10\n```\n\n**样例输出 #1**\n```\n2 3 5 7\n```\n\n**说明/提示**\n10 以内的质数有 2、3、5、7。",
+      "options": [],
+      "section": "GESP 编程操作题",
+      "uid": "q27",
+      "gradable": false,
+      "html": "<p><strong>试题名称：n 以内的质数</strong></p>\n<blockquote>\n<p>时间限制：1.0 s | 内存限制：512.0 MB</p>\n</blockquote>\n<p>输入一个正整数 n，请输出 2 到 n 之间（包含 2 和 n）的所有质数。质数是指大于 1、且只能被 1 和它本身整除的整数。</p>\n<p><strong>输入格式</strong><br />\n一行，一个正整数 n（2 ≤ n ≤ 100）。</p>\n<p><strong>输出格式</strong><br />\n一行，输出所有质数，数字之间用一个空格隔开。</p>\n<p><strong>样例输入 #1</strong></p>\n<pre><code>10\n</code></pre>\n<p><strong>样例输出 #1</strong></p>\n<pre><code>2 3 5 7\n</code></pre>\n<p><strong>说明/提示</strong><br />\n10 以内的质数有 2、3、5、7。</p>\n",
+      "explanation_html": "<p><strong>参考程序</strong></p>\n<pre><code class=\"language-cpp\">#include &lt;bits/stdc++.h&gt;\nusing namespace std;\nint main() {\n    int n;\n    cin &gt;&gt; n;\n    bool first = true;\n    for (int i = 2; i &lt;= n; i++) {\n        bool prime = true;\n        for (int j = 2; j &lt; i; j++)\n            if (i % j == 0) prime = false;\n        if (prime) {\n            if (!first) cout &lt;&lt; &quot; &quot;;\n            cout &lt;&lt; i;\n            first = false;\n        }\n    }\n    return 0;\n}\n</code></pre>\n<p>对每个 i 用内层循环试除 2~i-1；first 标记控制空格输出。</p>\n"
+    }
+  ],
+  "id": "gesp二级_卷4",
+  "version": "18deb224555c28d1",
+  "warnings": [],
+  "objective_score": 50.0
+}
