@@ -1,5 +1,20 @@
 [
   {
+    "id": "gesp二级_卷6",
+    "title": "GESP C++ 二级 模拟卷6",
+    "category": "GESP",
+    "level": "2",
+    "date": "2026-12",
+    "time_limit": 90,
+    "total_score": 100,
+    "objective_score": 50.0,
+    "version": "0e4224cf1ee2b56f",
+    "count": 27,
+    "href": "exams/practice.html?paper=gesp二级_卷6",
+    "path": "papers/gesp二级_卷6.json",
+    "warnings": 0
+  },
+  {
     "id": "gesp二级_卷5",
     "title": "GESP C++ 二级 模拟卷5",
     "category": "GESP",
@@ -8,7 +23,7 @@
     "time_limit": 90,
     "total_score": 100,
     "objective_score": 50.0,
-    "version": "7b10b434b5bafb54",
+    "version": "9f03862ac7675f69",
     "count": 27,
     "href": "exams/practice.html?paper=gesp二级_卷5",
     "path": "papers/gesp二级_卷5.json",
@@ -23,7 +38,7 @@
     "time_limit": 90,
     "total_score": 100,
     "objective_score": 50.0,
-    "version": "18deb224555c28d1",
+    "version": "9c4e7a1b5d208f36",
     "count": 27,
     "href": "exams/practice.html?paper=gesp二级_卷4",
     "path": "papers/gesp二级_卷4.json",
