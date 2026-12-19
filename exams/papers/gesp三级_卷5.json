@@ -1,0 +1,656 @@
+{
+  "title": "GESP C++ 三级 模拟卷5",
+  "category": "GESP",
+  "level": "3",
+  "date": "2026-12",
+  "time_limit": 120,
+  "total_score": 100,
+  "description": "GESP C++ 三级模拟卷5（数据编码、进制转换、位运算、字符串处理、数组模拟、枚举法与模拟法）",
+  "questions": [
+    {
+      "type": "choice",
+      "id": 1,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nint a[3] = {5, 7, 9};\nint i = 1, j = 1;\na[i] ^= a[j];\na[j] ^= a[i];\na[i] ^= a[j];\ncout << a[1];\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "5",
+          "html": "<p>5</p>"
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "html": "<p>0</p>"
+        },
+        {
+          "key": "C",
+          "text": "7",
+          "html": "<p>7</p>"
+        },
+        {
+          "key": "D",
+          "text": "14",
+          "html": "<p>14</p>"
+        }
+      ],
+      "uid": "q1",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">int a[3] = {5, 7, 9};\nint i = 1, j = 1;\na[i] ^= a[j];\na[j] ^= a[i];\na[i] ^= a[j];\ncout &lt;&lt; a[1];\n</code></pre>",
+      "explanation_html": "<p>i 与 j 指向同一个元素 a[1]，第一步 a[1] ^= a[1] 使其变为 0，之后再与 0 异或仍为 0。异或交换只适用于两个不同的变量，对自身异或会清零。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 2,
+      "score": 2.0,
+      "answer": "C",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nint a = 25, b = 17;\ncout << ((a ^ b) + 2 * (a & b));\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "8",
+          "html": "<p>8</p>"
+        },
+        {
+          "key": "B",
+          "text": "40",
+          "html": "<p>40</p>"
+        },
+        {
+          "key": "C",
+          "text": "42",
+          "html": "<p>42</p>"
+        },
+        {
+          "key": "D",
+          "text": "34",
+          "html": "<p>34</p>"
+        }
+      ],
+      "uid": "q2",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">int a = 25, b = 17;\ncout &lt;&lt; ((a ^ b) + 2 * (a &amp; b));\n</code></pre>",
+      "explanation_html": "<p>25 的二进制为 11001，17 为 10001。a ^ b = 01000 = 8，a &amp; b = 10001 = 17，所以结果为 8 + 2×17 = 42。事实上 (a ^ b) + 2×(a &amp; b) 恒等于 a + b。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 3,
+      "score": 2.0,
+      "answer": "C",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nint n = 0;\ncout << (n & 1) << ' ' << ((n & (n - 1)) == 0);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "0 0",
+          "html": "<p>0 0</p>"
+        },
+        {
+          "key": "B",
+          "text": "1 1",
+          "html": "<p>1 1</p>"
+        },
+        {
+          "key": "C",
+          "text": "0 1",
+          "html": "<p>0 1</p>"
+        },
+        {
+          "key": "D",
+          "text": "1 0",
+          "html": "<p>1 0</p>"
+        }
+      ],
+      "uid": "q3",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">int n = 0;\ncout &lt;&lt; (n &amp; 1) &lt;&lt; ' ' &lt;&lt; ((n &amp; (n - 1)) == 0);\n</code></pre>",
+      "explanation_html": "<p>0 &amp; 1 = 0，说明 0 是偶数；0 &amp; (0 - 1) = 0 &amp; (-1) = 0，比较结果为真，输出 1。但 0 不是 2 的幂，所以用 n &amp; (n - 1) 判断 2 的幂时必须先保证 n &gt; 0。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 4,
+      "score": 2.0,
+      "answer": "D",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nsigned char c = -128;\nc = -c;\ncout << (int)c;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "127",
+          "html": "<p>127</p>"
+        },
+        {
+          "key": "B",
+          "text": "128",
+          "html": "<p>128</p>"
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "html": "<p>0</p>"
+        },
+        {
+          "key": "D",
+          "text": "-128",
+          "html": "<p>-128</p>"
+        }
+      ],
+      "uid": "q4",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">signed char c = -128;\nc = -c;\ncout &lt;&lt; (int)c;\n</code></pre>",
+      "explanation_html": "<p>signed char 的取值范围是 -128 到 127。-(-128) = 128 超出上限，存回 signed char 时按 8 位补码截断，10000000 解释为 -128，所以输出 -128。这是补码表示不对称造成的边界溢出。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 5,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nint x = 8;\ncout << (x >> 1 + 1) << ' ' << (1 << 2 + 1);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 8",
+          "html": "<p>2 8</p>"
+        },
+        {
+          "key": "B",
+          "text": "4 4",
+          "html": "<p>4 4</p>"
+        },
+        {
+          "key": "C",
+          "text": "2 4",
+          "html": "<p>2 4</p>"
+        },
+        {
+          "key": "D",
+          "text": "4 8",
+          "html": "<p>4 8</p>"
+        }
+      ],
+      "uid": "q5",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">int x = 8;\ncout &lt;&lt; (x &gt;&gt; 1 + 1) &lt;&lt; ' ' &lt;&lt; (1 &lt;&lt; 2 + 1);\n</code></pre>",
+      "explanation_html": "<p>加法运算符的优先级高于移位运算符，所以 x &gt;&gt; 1 + 1 等价于 x &gt;&gt; (1 + 1) = 8 &gt;&gt; 2 = 2；1 &lt;&lt; 2 + 1 等价于 1 &lt;&lt; (2 + 1) = 1 &lt;&lt; 3 = 8。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 6,
+      "score": 2.0,
+      "answer": "D",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nint x = 13;\ncout << (x & ~1) << ' ' << (~x);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "13 -13",
+          "html": "<p>13 -13</p>"
+        },
+        {
+          "key": "B",
+          "text": "12 -13",
+          "html": "<p>12 -13</p>"
+        },
+        {
+          "key": "C",
+          "text": "14 -14",
+          "html": "<p>14 -14</p>"
+        },
+        {
+          "key": "D",
+          "text": "12 -14",
+          "html": "<p>12 -14</p>"
+        }
+      ],
+      "uid": "q6",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">int x = 13;\ncout &lt;&lt; (x &amp; ~1) &lt;&lt; ' ' &lt;&lt; (~x);\n</code></pre>",
+      "explanation_html": "<p>~1 的二进制最低位为 0、其余位为 1，13 &amp; ~1 清除最低位得到 12。按位取反满足 ~x = -x - 1，所以 ~13 = -14。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 7,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nint x = 0x2F;\ncout << oct << x << ' ' << dec << x << ' ' << hex << x;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "57 47 2f",
+          "html": "<p>57 47 2f</p>"
+        },
+        {
+          "key": "B",
+          "text": "47 57 2f",
+          "html": "<p>47 57 2f</p>"
+        },
+        {
+          "key": "C",
+          "text": "57 47 47",
+          "html": "<p>57 47 47</p>"
+        },
+        {
+          "key": "D",
+          "text": "2f 47 57",
+          "html": "<p>2f 47 57</p>"
+        }
+      ],
+      "uid": "q7",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">int x = 0x2F;\ncout &lt;&lt; oct &lt;&lt; x &lt;&lt; ' ' &lt;&lt; dec &lt;&lt; x &lt;&lt; ' ' &lt;&lt; hex &lt;&lt; x;\n</code></pre>",
+      "explanation_html": "<p>0x2F 的十进制值是 2×16 + 15 = 47。47 的八进制表示是 57，十六进制表示是 2f。oct、dec、hex 只改变输出进制，不改变 x 的值。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 8,
+      "score": 2.0,
+      "answer": "C",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nstring s = \"ababa\";\ncout << s.find(\"ba\", 2) << ' ' << (s.find(\"c\") == string::npos);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 1",
+          "html": "<p>1 1</p>"
+        },
+        {
+          "key": "B",
+          "text": "3 0",
+          "html": "<p>3 0</p>"
+        },
+        {
+          "key": "C",
+          "text": "3 1",
+          "html": "<p>3 1</p>"
+        },
+        {
+          "key": "D",
+          "text": "-1 1",
+          "html": "<p>-1 1</p>"
+        }
+      ],
+      "uid": "q8",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">string s = &quot;ababa&quot;;\ncout &lt;&lt; s.find(&quot;ba&quot;, 2) &lt;&lt; ' ' &lt;&lt; (s.find(&quot;c&quot;) == string::npos);\n</code></pre>",
+      "explanation_html": "<p>find 的第二个参数表示从下标 2 开始查找，子串 ba 第一次出现在下标 3。找不到 c 时 find 返回 string::npos，与 npos 比较为真，输出 1。注意 npos 不是 -1，直接输出它会得到一个很大的无符号数。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 9,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nstring s = \"a,,b,c,\";\nint start = 0;\nfor (int i = 0; i <= (int)s.size(); i++) {\n    if (i == (int)s.size() || s[i] == ',') {\n        cout << i - start << ' ';\n        start = i + 1;\n    }\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 1 1 ",
+          "html": "<p>1 1 1 </p>"
+        },
+        {
+          "key": "B",
+          "text": "1 0 1 1 0 ",
+          "html": "<p>1 0 1 1 0 </p>"
+        },
+        {
+          "key": "C",
+          "text": "1 0 1 1 ",
+          "html": "<p>1 0 1 1 </p>"
+        },
+        {
+          "key": "D",
+          "text": "0 1 0 1 0 ",
+          "html": "<p>0 1 0 1 0 </p>"
+        }
+      ],
+      "uid": "q9",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">string s = &quot;a,,b,c,&quot;;\nint start = 0;\nfor (int i = 0; i &lt;= (int)s.size(); i++) {\n    if (i == (int)s.size() || s[i] == ',') {\n        cout &lt;&lt; i - start &lt;&lt; ' ';\n        start = i + 1;\n    }\n}\n</code></pre>",
+      "explanation_html": "<p>程序按逗号分割并输出每一段的长度。字符串被分成 a、空、b、c、空共 5 段，长度依次为 1、0、1、1、0。连续逗号产生空段，末尾逗号之后还有一个空段，循环取到 i 等于长度正是为了处理最后一段。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 10,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nint a[5] = {0, 1, 0, 3, 12};\nint k = 0;\nfor (int i = 0; i < 5; i++) {\n    if (a[i] != 0) a[k++] = a[i];\n}\nwhile (k < 5) a[k++] = 0;\nfor (int i = 0; i < 5; i++) cout << a[i] << ' ';\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 3 12 0 0 ",
+          "html": "<p>1 3 12 0 0 </p>"
+        },
+        {
+          "key": "B",
+          "text": "1 0 3 0 12 ",
+          "html": "<p>1 0 3 0 12 </p>"
+        },
+        {
+          "key": "C",
+          "text": "3 12 1 0 0 ",
+          "html": "<p>3 12 1 0 0 </p>"
+        },
+        {
+          "key": "D",
+          "text": "1 3 0 12 0 ",
+          "html": "<p>1 3 0 12 0 </p>"
+        }
+      ],
+      "uid": "q10",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">int a[5] = {0, 1, 0, 3, 12};\nint k = 0;\nfor (int i = 0; i &lt; 5; i++) {\n    if (a[i] != 0) a[k++] = a[i];\n}\nwhile (k &lt; 5) a[k++] = 0;\nfor (int i = 0; i &lt; 5; i++) cout &lt;&lt; a[i] &lt;&lt; ' ';\n</code></pre>",
+      "explanation_html": "<p>k 指向下一个存放非零数的位置，i 依次扫描数组。非零数 1、3、12 按原顺序写入 a[0]、a[1]、a[2]，剩余位置补 0，输出 1 3 12 0 0。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 11,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nint cnt = 0;\nfor (int a = 1; a <= 12; a++) {\n    for (int b = a + 1; b <= 12; b++) {\n        int c = 12 - a - b;\n        if (c <= b) break;\n        cnt++;\n    }\n}\ncout << cnt;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "6",
+          "html": "<p>6</p>"
+        },
+        {
+          "key": "B",
+          "text": "7",
+          "html": "<p>7</p>"
+        },
+        {
+          "key": "C",
+          "text": "8",
+          "html": "<p>8</p>"
+        },
+        {
+          "key": "D",
+          "text": "10",
+          "html": "<p>10</p>"
+        }
+      ],
+      "uid": "q11",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">int cnt = 0;\nfor (int a = 1; a &lt;= 12; a++) {\n    for (int b = a + 1; b &lt;= 12; b++) {\n        int c = 12 - a - b;\n        if (c &lt;= b) break;\n        cnt++;\n    }\n}\ncout &lt;&lt; cnt;\n</code></pre>",
+      "explanation_html": "<p>程序枚举 a 小于 b 小于 c 且 a + b + c = 12 的三元组。符合条件的有 (1,2,9)、(1,3,8)、(1,4,7)、(1,5,6)、(2,3,7)、(2,4,6)、(3,4,5)，共 7 组。b 增大时 c 减小，一旦 c 不大于 b，后面的 b 也不可能满足条件，可以提前 break 剪枝。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 12,
+      "score": 2.0,
+      "answer": "D",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nchar a[] = \"hello\";\nstring b = \"hello\";\ncout << sizeof(a) << ' ' << b.size() << ' ' << (a[5] == '\\0');\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 5 1",
+          "html": "<p>5 5 1</p>"
+        },
+        {
+          "key": "B",
+          "text": "6 5 0",
+          "html": "<p>6 5 0</p>"
+        },
+        {
+          "key": "C",
+          "text": "5 6 1",
+          "html": "<p>5 6 1</p>"
+        },
+        {
+          "key": "D",
+          "text": "6 5 1",
+          "html": "<p>6 5 1</p>"
+        }
+      ],
+      "uid": "q12",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">char a[] = &quot;hello&quot;;\nstring b = &quot;hello&quot;;\ncout &lt;&lt; sizeof(a) &lt;&lt; ' ' &lt;&lt; b.size() &lt;&lt; ' ' &lt;&lt; (a[5] == '\\0');\n</code></pre>",
+      "explanation_html": "<p>字符数组 a 除了 5 个字母外还存有字符串结束符，sizeof(a) 为 6，a[5] 正是结束符。string 的 size 只统计实际字符个数，为 5。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 13,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nstring s = \"abcdef\";\ns.erase(1, 2);\ns.insert(1, \"XY\");\ns.replace(4, 2, \"Z\");\ncout << s;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "aXYdef",
+          "html": "<p>aXYdef</p>"
+        },
+        {
+          "key": "B",
+          "text": "aXYdZ",
+          "html": "<p>aXYdZ</p>"
+        },
+        {
+          "key": "C",
+          "text": "abXYdZ",
+          "html": "<p>abXYdZ</p>"
+        },
+        {
+          "key": "D",
+          "text": "aXYeZ",
+          "html": "<p>aXYeZ</p>"
+        }
+      ],
+      "uid": "q13",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">string s = &quot;abcdef&quot;;\ns.erase(1, 2);\ns.insert(1, &quot;XY&quot;);\ns.replace(4, 2, &quot;Z&quot;);\ncout &lt;&lt; s;\n</code></pre>",
+      "explanation_html": "<p>s.erase(1, 2) 删除下标 1 起的 2 个字符 bc，得到 adef；insert(1, XY) 得到 aXYdef；replace(4, 2, Z) 把下标 4 起的 ef 替换为 Z，得到 aXYdZ。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 14,
+      "score": 2.0,
+      "answer": "D",
+      "content": "执行以下代码后，输出的结果是（ ）\n\n```cpp\nint x = -5;\ncout << (x >> 1) << ' ' << (x << 1) << ' ' << (x & 1);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "-2 -10 1",
+          "html": "<p>-2 -10 1</p>"
+        },
+        {
+          "key": "B",
+          "text": "-3 -10 0",
+          "html": "<p>-3 -10 0</p>"
+        },
+        {
+          "key": "C",
+          "text": "-2 -10 0",
+          "html": "<p>-2 -10 0</p>"
+        },
+        {
+          "key": "D",
+          "text": "-3 -10 1",
+          "html": "<p>-3 -10 1</p>"
+        }
+      ],
+      "uid": "q14",
+      "gradable": true,
+      "html": "<p>执行以下代码后，输出的结果是（ ）</p>\n<pre><code class=\"language-cpp\">int x = -5;\ncout &lt;&lt; (x &gt;&gt; 1) &lt;&lt; ' ' &lt;&lt; (x &lt;&lt; 1) &lt;&lt; ' ' &lt;&lt; (x &amp; 1);\n</code></pre>",
+      "explanation_html": "<p>负数右移是算术右移，高位补符号位，-5 &gt;&gt; 1 相当于 -5 除以 2 向下取整，得到 -3 而不是 -2。-5 &lt;&lt; 1 = -10。-5 的补码最低位为 1，所以 x &amp; 1 = 1，也说明 -5 是奇数。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 15,
+      "score": 2.0,
+      "answer": "C",
+      "content": "补全以下代码，使输出为 3，横线处应填（ ）\n\n```cpp\nint a[5] = {1, 2, 3, 2, 1};\nint cnt = 0;\nfor (int i = 0; i < 5; i++) {\n    for (int j = ____; j < 5; j++) {\n        if (a[i] + a[j] == 4) cnt++;\n    }\n}\ncout << cnt;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "html": "<p>0</p>"
+        },
+        {
+          "key": "B",
+          "text": "i",
+          "html": "<p>i</p>"
+        },
+        {
+          "key": "C",
+          "text": "i + 1",
+          "html": "<p>i + 1</p>"
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "html": "<p>1</p>"
+        }
+      ],
+      "uid": "q15",
+      "gradable": true,
+      "html": "<p>补全以下代码，使输出为 3，横线处应填（ ）</p>\n<pre><code class=\"language-cpp\">int a[5] = {1, 2, 3, 2, 1};\nint cnt = 0;\nfor (int i = 0; i &lt; 5; i++) {\n    for (int j = ____; j &lt; 5; j++) {\n        if (a[i] + a[j] == 4) cnt++;\n    }\n}\ncout &lt;&lt; cnt;\n</code></pre>",
+      "explanation_html": "<p>和为 4 的下标对 (i, j) 且 i 小于 j 有 (0,2)、(1,3)、(2,4)，共 3 对。j 从 i + 1 开始可以避免重复计数，也避免元素与自身配对。j 从 0 或 1 开始会重复计数，j 从 i 开始会把两个 2 与自身配对多算。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 16,
+      "score": 2.0,
+      "answer": "True",
+      "content": "8 位补码中，-128 的表示是 10000000，127 的表示是 01111111。（ ）",
+      "options": [],
+      "uid": "q16",
+      "gradable": true,
+      "html": "<p>8 位补码中，-128 的表示是 10000000，127 的表示是 01111111。（ ）</p>",
+      "explanation_html": "<p>8 位补码的范围是 -128 到 127。127 的补码为 01111111；-128 没有对应的 8 位原码，其补码为 10000000，这是补码范围不对称的体现。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 17,
+      "score": 2.0,
+      "answer": "True",
+      "content": "对 int 型变量 x，表达式 ~x 的值恒等于 -x - 1。（ ）",
+      "options": [],
+      "uid": "q17",
+      "gradable": true,
+      "html": "<p>对 int 型变量 x，表达式 ~x 的值恒等于 -x - 1。（ ）</p>",
+      "explanation_html": "<p>按位取反后 x 与 ~x 的每一位都相反，两者相加得到全 1，即 -1，所以 ~x = -1 - x = -x - 1。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 18,
+      "score": 2.0,
+      "answer": "False",
+      "content": "string 的 find 函数找不到目标子串时，返回 -1。（ ）",
+      "options": [],
+      "uid": "q18",
+      "gradable": true,
+      "html": "<p>string 的 find 函数找不到目标子串时，返回 -1。（ ）</p>",
+      "explanation_html": "<p>find 找不到时返回 string::npos，它是一个很大的无符号数，而不是 -1。判断是否找到应与 string::npos 比较。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 19,
+      "score": 2.0,
+      "answer": "True",
+      "content": "八进制数 17 与十六进制数 F 表示的十进制值相同，都是 15。（ ）",
+      "options": [],
+      "uid": "q19",
+      "gradable": true,
+      "html": "<p>八进制数 17 与十六进制数 F 表示的十进制值相同，都是 15。（ ）</p>",
+      "explanation_html": "<p>八进制 17 等于 1×8 + 7 = 15；十六进制 F 等于 15，两者相同。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 20,
+      "score": 2.0,
+      "answer": "False",
+      "content": "char s[] = \"abc\"; 中，数组 s 占用的字节数是 3。（ ）",
+      "options": [],
+      "uid": "q20",
+      "gradable": true,
+      "html": "<p>char s[] = \"abc\"; 中，数组 s 占用的字节数是 3。（ ）</p>",
+      "explanation_html": "<p>字符数组还要存放字符串结束符，s 中依次存有 a、b、c 和结束符，共占 4 个字节。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 21,
+      "score": 2.0,
+      "answer": "False",
+      "content": "枚举法必须逐一检查全部候选，提前跳过一部分候选必然会漏掉答案。（ ）",
+      "options": [],
+      "uid": "q21",
+      "gradable": true,
+      "html": "<p>枚举法必须逐一检查全部候选，提前跳过一部分候选必然会漏掉答案。（ ）</p>",
+      "explanation_html": "<p>如果能证明被跳过的候选一定不满足条件，就可以剪枝提前结束或跳过，不会漏掉答案，反而能减少枚举量。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 22,
+      "score": 2.0,
+      "answer": "True",
+      "content": "string s = \"abcdef\"; 则 s.substr(2, 3) 的值是 \"cde\"。（ ）",
+      "options": [],
+      "uid": "q22",
+      "gradable": true,
+      "html": "<p>string s = \"abcdef\"; 则 s.substr(2, 3) 的值是 \"cde\"。（ ）</p>",
+      "explanation_html": "<p>substr 的第一个参数是起始下标，第二个参数是截取长度。从下标 2 起取 3 个字符，得到 cde。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 23,
+      "score": 2.0,
+      "answer": "False",
+      "content": "int a[5]; 中，a[5] 是数组 a 的最后一个元素。（ ）",
+      "options": [],
+      "uid": "q23",
+      "gradable": true,
+      "html": "<p>int a[5]; 中，a[5] 是数组 a 的最后一个元素。（ ）</p>",
+      "explanation_html": "<p>数组下标从 0 开始，a[5] 的合法下标是 0 到 4，最后一个元素是 a[4]，a[5] 越界。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 24,
+      "score": 2.0,
+      "answer": "True",
+      "content": "对任意整数 a、b，都有 (a ^ b) ^ b == a。（ ）",
+      "options": [],
+      "uid": "q24",
+      "gradable": true,
+      "html": "<p>对任意整数 a、b，都有 (a ^ b) ^ b == a。（ ）</p>",
+      "explanation_html": "<p>异或满足 b ^ b = 0 且任何数与 0 异或不变，所以 (a ^ b) ^ b = a ^ (b ^ b) = a。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 25,
+      "score": 2.0,
+      "answer": "False",
+      "content": "只要整数 n 满足 (n & (n - 1)) == 0，就可以断定 n 是 2 的幂。（ ）",
+      "options": [],
+      "uid": "q25",
+      "gradable": true,
+      "html": "<p>只要整数 n 满足 (n &amp; (n - 1)) == 0，就可以断定 n 是 2 的幂。（ ）</p>",
+      "explanation_html": "<p>n = 0 时 0 &amp; (-1) = 0 也满足该式，但 0 不是 2 的幂。判断时还需加上 n &gt; 0 的条件。</p>\n"
+    },
+    {
+      "type": "program",
+      "id": 26,
+      "score": 25.0,
+      "answer": "",
+      "content": "**试题名称：异或找单身数**\n\n> 时间限制：1.0 s | 内存限制：512.0 MB\n\n给定 n 个整数，其中只有一个数出现了一次，其余每个数都出现了两次。请找出那个只出现一次的数。\n\n**输入格式**\n\n第一行一个整数 n（1 ≤ n ≤ 100000，n 为奇数）。\n\n第二行 n 个整数，每个整数的绝对值不超过 10^9，整数之间以空格分隔。\n\n**输出格式**\n\n一行，一个整数，表示只出现一次的数。\n\n**样例输入 1**\n\n```\n5\n4 1 2 1 2\n```\n\n**样例输出 1**\n\n```\n4\n```\n\n**样例输入 2**\n\n```\n3\n-7 3 3\n```\n\n**样例输出 2**\n\n```\n-7\n```",
+      "options": [],
+      "section": "GESP 编程操作题",
+      "uid": "q26",
+      "gradable": false,
+      "html": "<p><strong>试题名称：异或找单身数</strong></p>\n<blockquote>\n<p>时间限制：1.0 s | 内存限制：512.0 MB</p>\n</blockquote>\n<p>给定 n 个整数，其中只有一个数出现了一次，其余每个数都出现了两次。请找出那个只出现一次的数。</p>\n<p><strong>输入格式</strong></p>\n<p>第一行一个整数 n（1 ≤ n ≤ 100000，n 为奇数）。</p>\n<p>第二行 n 个整数，每个整数的绝对值不超过 10^9，整数之间以空格分隔。</p>\n<p><strong>输出格式</strong></p>\n<p>一行，一个整数，表示只出现一次的数。</p>\n<p><strong>样例输入 1</strong></p>\n<pre><code>5\n4 1 2 1 2\n</code></pre>\n<p><strong>样例输出 1</strong></p>\n<pre><code>4\n</code></pre>\n<p><strong>样例输入 2</strong></p>\n<pre><code>3\n-7 3 3\n</code></pre>\n<p><strong>样例输出 2</strong></p>\n<pre><code>-7\n</code></pre>",
+      "explanation_html": "<p>思路：把所有数依次异或起来。异或满足交换律和结合律，且任何数与自身异或得 0、与 0 异或不变，所以出现两次的数两两抵消，最后剩下的就是只出现一次的数。负数在补码下同样满足这一性质，无需特殊处理。时间复杂度 O(n)，只需常数额外空间；注意 n 可达 10^5，读入要快，数值用 int 或 long long 存储均可。</p>\n"
+    },
+    {
+      "type": "program",
+      "id": 27,
+      "score": 25.0,
+      "answer": "",
+      "content": "**试题名称：最长回文子串长度**\n\n> 时间限制：1.0 s | 内存限制：512.0 MB\n\n给定一个仅由小写英文字母组成的字符串 s，请输出 s 的最长回文子串的长度。回文子串是指正读和反读都相同的连续子串。\n\n**输入格式**\n\n一行，一个字符串 s（1 ≤ |s| ≤ 1000），仅由小写英文字母组成。\n\n**输出格式**\n\n一行，一个整数，表示最长回文子串的长度。\n\n**样例输入 1**\n\n```\nbabad\n```\n\n**样例输出 1**\n\n```\n3\n```\n\n**样例输入 2**\n\n```\ncbbd\n```\n\n**样例输出 2**\n\n```\n2\n```\n\n**样例说明**\n\n样例 1 中 bab 与 aba 都是长度为 3 的回文子串；样例 2 中 bb 是长度为 2 的回文子串。",
+      "options": [],
+      "section": "GESP 编程操作题",
+      "uid": "q27",
+      "gradable": false,
+      "html": "<p><strong>试题名称：最长回文子串长度</strong></p>\n<blockquote>\n<p>时间限制：1.0 s | 内存限制：512.0 MB</p>\n</blockquote>\n<p>给定一个仅由小写英文字母组成的字符串 s，请输出 s 的最长回文子串的长度。回文子串是指正读和反读都相同的连续子串。</p>\n<p><strong>输入格式</strong></p>\n<p>一行，一个字符串 s（1 ≤ |s| ≤ 1000），仅由小写英文字母组成。</p>\n<p><strong>输出格式</strong></p>\n<p>一行，一个整数，表示最长回文子串的长度。</p>\n<p><strong>样例输入 1</strong></p>\n<pre><code>babad\n</code></pre>\n<p><strong>样例输出 1</strong></p>\n<pre><code>3\n</code></pre>\n<p><strong>样例输入 2</strong></p>\n<pre><code>cbbd\n</code></pre>\n<p><strong>样例输出 2</strong></p>\n<pre><code>2\n</code></pre>\n<p><strong>样例说明</strong></p>\n<p>样例 1 中 bab 与 aba 都是长度为 3 的回文子串；样例 2 中 bb 是长度为 2 的回文子串。</p>",
+      "explanation_html": "<p>思路：枚举回文中心并向两边扩展。回文长度为奇数时中心是一个字符，为偶数时中心在两个字符之间，两种情况都要枚举；每扩展一步检查两端字符是否相同，相同则更新最长长度，不同则停止该中心的扩展。也可以枚举全部子串再逐个判断是否回文。字符串长度不超过 1000，O(n^2) 的做法足够。注意全相同字符、单字符、偶数长度回文等边界。</p>\n"
+    }
+  ],
+  "id": "gesp三级_卷5",
+  "warnings": 0,
+  "objective_score": 50.0,
+  "version": "707305e5ea2616ba"
+}

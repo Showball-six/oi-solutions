@@ -1,0 +1,656 @@
+{
+  "title": "GESP C++ 三级 模拟卷4",
+  "category": "GESP",
+  "level": "3",
+  "date": "2026-12",
+  "time_limit": 120,
+  "total_score": 100,
+  "description": "GESP C++ 三级模拟卷4（数据编码、进制转换、位运算、字符串处理、数组模拟、枚举法与模拟法）",
+  "questions": [
+    {
+      "type": "choice",
+      "id": 1,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nint x = 010 + 0x10;\ncout << x << ' ' << 010 << ' ' << 0x10;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "20 10 10",
+          "html": "<p>20 10 10</p>"
+        },
+        {
+          "key": "B",
+          "text": "24 8 16",
+          "html": "<p>24 8 16</p>"
+        },
+        {
+          "key": "C",
+          "text": "26 10 16",
+          "html": "<p>26 10 16</p>"
+        },
+        {
+          "key": "D",
+          "text": "24 10 16",
+          "html": "<p>24 10 16</p>"
+        }
+      ],
+      "uid": "q1",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">int x = 010 + 0x10;\ncout &lt;&lt; x &lt;&lt; ' ' &lt;&lt; 010 &lt;&lt; ' ' &lt;&lt; 0x10;\n</code></pre>",
+      "explanation_html": "<p>以0开头的010是八进制数，等于十进制8；0x10是十六进制数，等于十进制16。x=8+16=24，cout默认按十进制输出，故输出24 8 16。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 2,
+      "score": 2.0,
+      "answer": "C",
+      "content": "某数用8位补码表示为 `11101101`，该数的十进制值是（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "-18",
+          "html": "<p>-18</p>"
+        },
+        {
+          "key": "B",
+          "text": "237",
+          "html": "<p>237</p>"
+        },
+        {
+          "key": "C",
+          "text": "-19",
+          "html": "<p>-19</p>"
+        },
+        {
+          "key": "D",
+          "text": "-109",
+          "html": "<p>-109</p>"
+        }
+      ],
+      "uid": "q2",
+      "gradable": true,
+      "html": "<p>某数用8位补码表示为 <code>11101101</code>，该数的十进制值是（ ）</p>",
+      "explanation_html": "<p>最高位为1，是负数。补码求原码：符号位不变，其余位取反再加1。11101101取反（保留符号位）得10010010，再加1得10010011，数值部分0010011=19，故为-19。也可按无符号值237减256得-19。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 3,
+      "score": 2.0,
+      "answer": "C",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nint a = 5;\ncout << ~a << ' ' << (~a + 1) << ' ' << ~(-1);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "-5 -4 0",
+          "html": "<p>-5 -4 0</p>"
+        },
+        {
+          "key": "B",
+          "text": "-6 -5 1",
+          "html": "<p>-6 -5 1</p>"
+        },
+        {
+          "key": "C",
+          "text": "-6 -5 0",
+          "html": "<p>-6 -5 0</p>"
+        },
+        {
+          "key": "D",
+          "text": "250 251 0",
+          "html": "<p>250 251 0</p>"
+        }
+      ],
+      "uid": "q3",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">int a = 5;\ncout &lt;&lt; ~a &lt;&lt; ' ' &lt;&lt; (~a + 1) &lt;&lt; ' ' &lt;&lt; ~(-1);\n</code></pre>",
+      "explanation_html": "<p>对整数有~a=-a-1。a=5时~a=-6，~a+1=-5；~(-1)=-(-1)-1=0。注意~是按位取反，不是逻辑非。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 4,
+      "score": 2.0,
+      "answer": "D",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\ncout << (1 << 2 + 1) << ' ' << (6 & 3 == 2);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 2",
+          "html": "<p>5 2</p>"
+        },
+        {
+          "key": "B",
+          "text": "8 2",
+          "html": "<p>8 2</p>"
+        },
+        {
+          "key": "C",
+          "text": "5 0",
+          "html": "<p>5 0</p>"
+        },
+        {
+          "key": "D",
+          "text": "8 0",
+          "html": "<p>8 0</p>"
+        }
+      ],
+      "uid": "q4",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">cout &lt;&lt; (1 &lt;&lt; 2 + 1) &lt;&lt; ' ' &lt;&lt; (6 &amp; 3 == 2);\n</code></pre>",
+      "explanation_html": "<p>加法优先级高于左移，先算2+1=3，1&lt;&lt;3=8。相等运算符==的优先级高于按位与&amp;，先算3==2得0，再算6&amp;0=0。故输出8 0。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 5,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nint a[5] = {1, 2, 3, 4, 5};\nfor (int i = 0; i < 5; i++) swap(a[i], a[4 - i]);\ncout << a[0] << ' ' << a[2] << ' ' << a[4];\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 3 1",
+          "html": "<p>5 3 1</p>"
+        },
+        {
+          "key": "B",
+          "text": "1 3 5",
+          "html": "<p>1 3 5</p>"
+        },
+        {
+          "key": "C",
+          "text": "5 3 5",
+          "html": "<p>5 3 5</p>"
+        },
+        {
+          "key": "D",
+          "text": "1 3 1",
+          "html": "<p>1 3 1</p>"
+        }
+      ],
+      "uid": "q5",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">int a[5] = {1, 2, 3, 4, 5};\nfor (int i = 0; i &lt; 5; i++) swap(a[i], a[4 - i]);\ncout &lt;&lt; a[0] &lt;&lt; ' ' &lt;&lt; a[2] &lt;&lt; ' ' &lt;&lt; a[4];\n</code></pre>",
+      "explanation_html": "<p>循环走完整个数组：i=0、1时完成逆序，i=2时中间元素与自身交换，i=3、4时又把已交换的元素换回去，数组恢复原状。逆序只需循环到i&lt;5/2。故输出1 3 5。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 6,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nint a[5] = {10, 20, 30, 40, 50};\nfor (int i = 4; i > 1; i--) a[i] = a[i - 1];\na[1] = 99;\nfor (int i = 0; i < 5; i++) cout << a[i] << ' ';\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 99 20 30 40",
+          "html": "<p>10 99 20 30 40</p>"
+        },
+        {
+          "key": "B",
+          "text": "10 99 30 40 50",
+          "html": "<p>10 99 30 40 50</p>"
+        },
+        {
+          "key": "C",
+          "text": "10 20 99 30 40",
+          "html": "<p>10 20 99 30 40</p>"
+        },
+        {
+          "key": "D",
+          "text": "99 10 20 30 40",
+          "html": "<p>99 10 20 30 40</p>"
+        }
+      ],
+      "uid": "q6",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">int a[5] = {10, 20, 30, 40, 50};\nfor (int i = 4; i &gt; 1; i--) a[i] = a[i - 1];\na[1] = 99;\nfor (int i = 0; i &lt; 5; i++) cout &lt;&lt; a[i] &lt;&lt; ' ';\n</code></pre>",
+      "explanation_html": "<p>从后往前移位避免覆盖：a[4]=40、a[3]=30、a[2]=20，原来的50被挤出；再把99写入a[1]。结果为10 99 20 30 40。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 7,
+      "score": 2.0,
+      "answer": "C",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nstring s = \"10\", t = \"9\";\ncout << (s < t) << ' ' << s + t << ' ' << s + '1';\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "0 19 11",
+          "html": "<p>0 19 11</p>"
+        },
+        {
+          "key": "B",
+          "text": "1 19 101",
+          "html": "<p>1 19 101</p>"
+        },
+        {
+          "key": "C",
+          "text": "1 109 101",
+          "html": "<p>1 109 101</p>"
+        },
+        {
+          "key": "D",
+          "text": "0 109 11",
+          "html": "<p>0 109 11</p>"
+        }
+      ],
+      "uid": "q7",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">string s = &quot;10&quot;, t = &quot;9&quot;;\ncout &lt;&lt; (s &lt; t) &lt;&lt; ' ' &lt;&lt; s + t &lt;&lt; ' ' &lt;&lt; s + '1';\n</code></pre>",
+      "explanation_html": "<p>string比较按字典序逐字符比较，&#x27;1&#x27;&lt;&#x27;9&#x27;，故s&lt;t为真，输出1。s+t是字符串拼接得&quot;109&quot;；s+&#x27;1&#x27;在末尾追加字符&#x27;1&#x27;得&quot;101&quot;，都不是数值相加。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 8,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nstring s = \"AbC\";\ncout << (char)toupper(s[1]) << ' ' << toupper(s[1]) << ' ' << s;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "B 66 AbC",
+          "html": "<p>B 66 AbC</p>"
+        },
+        {
+          "key": "B",
+          "text": "b 98 ABC",
+          "html": "<p>b 98 ABC</p>"
+        },
+        {
+          "key": "C",
+          "text": "B B ABC",
+          "html": "<p>B B ABC</p>"
+        },
+        {
+          "key": "D",
+          "text": "b 66 AbC",
+          "html": "<p>b 66 AbC</p>"
+        }
+      ],
+      "uid": "q8",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">string s = &quot;AbC&quot;;\ncout &lt;&lt; (char)toupper(s[1]) &lt;&lt; ' ' &lt;&lt; toupper(s[1]) &lt;&lt; ' ' &lt;&lt; s;\n</code></pre>",
+      "explanation_html": "<p>toupper返回转换后的字符（以整数形式返回，&#x27;B&#x27;的ASCII码为66），但不修改原字符串。强制转成char输出B，直接输出整数66，s仍为AbC。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 9,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nstring s = \"banana\";\ncout << s.find(\"na\", 3) << ' ' << s.substr(2, 3) << ' ' << s.substr(4);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 nan na",
+          "html": "<p>2 nan na</p>"
+        },
+        {
+          "key": "B",
+          "text": "4 nan na",
+          "html": "<p>4 nan na</p>"
+        },
+        {
+          "key": "C",
+          "text": "4 ana na",
+          "html": "<p>4 ana na</p>"
+        },
+        {
+          "key": "D",
+          "text": "2 ana ana",
+          "html": "<p>2 ana ana</p>"
+        }
+      ],
+      "uid": "q9",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">string s = &quot;banana&quot;;\ncout &lt;&lt; s.find(&quot;na&quot;, 3) &lt;&lt; ' ' &lt;&lt; s.substr(2, 3) &lt;&lt; ' ' &lt;&lt; s.substr(4);\n</code></pre>",
+      "explanation_html": "<p>下标从0开始：&quot;na&quot;出现在下标2和4处，从下标3开始找，得到4。substr(2,3)从下标2取3个字符得&quot;nan&quot;；substr(4)从下标4取到末尾得&quot;na&quot;。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 10,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nchar a[] = \"a\\0b\";\nstring s(\"a\\0b\", 3);\ncout << sizeof(a) << ' ' << strlen(a) << ' ' << s.size();\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 3 3",
+          "html": "<p>3 3 3</p>"
+        },
+        {
+          "key": "B",
+          "text": "4 1 3",
+          "html": "<p>4 1 3</p>"
+        },
+        {
+          "key": "C",
+          "text": "4 3 1",
+          "html": "<p>4 3 1</p>"
+        },
+        {
+          "key": "D",
+          "text": "3 1 3",
+          "html": "<p>3 1 3</p>"
+        }
+      ],
+      "uid": "q10",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">char a[] = &quot;a\\0b&quot;;\nstring s(&quot;a\\0b&quot;, 3);\ncout &lt;&lt; sizeof(a) &lt;&lt; ' ' &lt;&lt; strlen(a) &lt;&lt; ' ' &lt;&lt; s.size();\n</code></pre>",
+      "explanation_html": "<p>字符数组a依次存&#x27;a&#x27;、&#x27;\\0&#x27;、&#x27;b&#x27;和结尾的&#x27;\\0&#x27;，共4字节，sizeof为4；strlen遇到第一个&#x27;\\0&#x27;就停止，为1。string用带长度的构造方式存入3个字符（包含中间的&#x27;\\0&#x27;），size()为3。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 11,
+      "score": 2.0,
+      "answer": "C",
+      "content": "大箱每箱装6个零件，小箱每箱装4个零件，要恰好装满48个零件（箱子可以不用某种）。以下程序统计装法数，横线处填（ ）时能正确统计且不做无用的枚举。\n\n```cpp\nint cnt = 0;\nfor (int x = 0; ____; x++) {   // x为大箱数\n    if ((48 - 6 * x) % 4 == 0) cnt++;\n}\ncout << cnt;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "x < 8",
+          "html": "<p>x &lt; 8</p>"
+        },
+        {
+          "key": "B",
+          "text": "x <= 12",
+          "html": "<p>x &lt;= 12</p>"
+        },
+        {
+          "key": "C",
+          "text": "x <= 8",
+          "html": "<p>x &lt;= 8</p>"
+        },
+        {
+          "key": "D",
+          "text": "x <= 48",
+          "html": "<p>x &lt;= 48</p>"
+        }
+      ],
+      "uid": "q11",
+      "gradable": true,
+      "html": "<p>大箱每箱装6个零件，小箱每箱装4个零件，要恰好装满48个零件（箱子可以不用某种）。以下程序统计装法数，横线处填（ ）时能正确统计且不做无用的枚举。</p>\n<pre><code class=\"language-cpp\">int cnt = 0;\nfor (int x = 0; ____; x++) {   // x为大箱数\n    if ((48 - 6 * x) % 4 == 0) cnt++;\n}\ncout &lt;&lt; cnt;\n</code></pre>",
+      "explanation_html": "<p>大箱最多用48/6=8箱，且x=8、不用小箱也是一种装法，必须包含，故x&lt;=8。装法为大箱0、2、4、6、8箱共5种。x&lt;8会漏掉x=8；x&gt;8时剩余零件数为负，(48-6x)%4仍可能为0，会误计。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 12,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nint x = 0, i;\nfor (i = 1; i <= 10; i++) {\n    if (i % 3 == 0) x -= 2;\n    else x += 3;\n    if (x > 12) break;\n}\ncout << x << ' ' << i;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "15 10",
+          "html": "<p>15 10</p>"
+        },
+        {
+          "key": "B",
+          "text": "14 8",
+          "html": "<p>14 8</p>"
+        },
+        {
+          "key": "C",
+          "text": "11 7",
+          "html": "<p>11 7</p>"
+        },
+        {
+          "key": "D",
+          "text": "14 9",
+          "html": "<p>14 9</p>"
+        }
+      ],
+      "uid": "q12",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">int x = 0, i;\nfor (i = 1; i &lt;= 10; i++) {\n    if (i % 3 == 0) x -= 2;\n    else x += 3;\n    if (x &gt; 12) break;\n}\ncout &lt;&lt; x &lt;&lt; ' ' &lt;&lt; i;\n</code></pre>",
+      "explanation_html": "<p>逐步模拟：i=1时x=3，i=2时x=6，i=3时x=4，i=4时x=7，i=5时x=10，i=6时x=8，i=7时x=11，i=8时x=14&gt;12，break退出，此时i仍为8。故输出14 8。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 13,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nint n = 0x2D;\ncout << ((n >> 2) & 1) << ' ' << (n & 1) << ' ' << ((n >> 4) & 0xF);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 1 2",
+          "html": "<p>1 1 2</p>"
+        },
+        {
+          "key": "B",
+          "text": "0 1 2",
+          "html": "<p>0 1 2</p>"
+        },
+        {
+          "key": "C",
+          "text": "1 1 13",
+          "html": "<p>1 1 13</p>"
+        },
+        {
+          "key": "D",
+          "text": "1 0 2",
+          "html": "<p>1 0 2</p>"
+        }
+      ],
+      "uid": "q13",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">int n = 0x2D;\ncout &lt;&lt; ((n &gt;&gt; 2) &amp; 1) &lt;&lt; ' ' &lt;&lt; (n &amp; 1) &lt;&lt; ' ' &lt;&lt; ((n &gt;&gt; 4) &amp; 0xF);\n</code></pre>",
+      "explanation_html": "<p>0x2D的二进制为00101101。右移2位得001011，再与1按位与取最低位得1；n&amp;1取最低位得1；右移4位得10（二进制），与0xF按位与得2。故输出1 1 2。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 14,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nstring s = \"abcabc\";\ns.erase(1, 2);\ns.insert(1, \"XY\");\ncout << s << ' ' << s.size();\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "aXYabc 6",
+          "html": "<p>aXYabc 6</p>"
+        },
+        {
+          "key": "B",
+          "text": "XYabc 5",
+          "html": "<p>XYabc 5</p>"
+        },
+        {
+          "key": "C",
+          "text": "aXYbc 5",
+          "html": "<p>aXYbc 5</p>"
+        },
+        {
+          "key": "D",
+          "text": "abcXY 5",
+          "html": "<p>abcXY 5</p>"
+        }
+      ],
+      "uid": "q14",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">string s = &quot;abcabc&quot;;\ns.erase(1, 2);\ns.insert(1, &quot;XY&quot;);\ncout &lt;&lt; s &lt;&lt; ' ' &lt;&lt; s.size();\n</code></pre>",
+      "explanation_html": "<p>erase(1,2)从下标1起删2个字符&quot;bc&quot;，s变为&quot;aabc&quot;；insert(1,&quot;XY&quot;)在下标1处插入&quot;XY&quot;，s变为&quot;aXYabc&quot;，长度为6。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 15,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下程序，输出是（ ）\n\n```cpp\nint x = 26;\ncout << oct << x << ' ' << hex << x << ' ' << dec << x;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "26 26 26",
+          "html": "<p>26 26 26</p>"
+        },
+        {
+          "key": "B",
+          "text": "32 1a 26",
+          "html": "<p>32 1a 26</p>"
+        },
+        {
+          "key": "C",
+          "text": "32 26 1a",
+          "html": "<p>32 26 1a</p>"
+        },
+        {
+          "key": "D",
+          "text": "1a 32 26",
+          "html": "<p>1a 32 26</p>"
+        }
+      ],
+      "uid": "q15",
+      "gradable": true,
+      "html": "<p>执行以下程序，输出是（ ）</p>\n<pre><code class=\"language-cpp\">int x = 26;\ncout &lt;&lt; oct &lt;&lt; x &lt;&lt; ' ' &lt;&lt; hex &lt;&lt; x &lt;&lt; ' ' &lt;&lt; dec &lt;&lt; x;\n</code></pre>",
+      "explanation_html": "<p>oct使后续整数按八进制输出，26的八进制为32；hex按十六进制输出，26的十六进制为1a（小写）；dec恢复十进制输出26。输出格式设置会持续生效，直到被新的设置改变。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 16,
+      "score": 2.0,
+      "answer": "True",
+      "content": "8位补码 `10000000` 表示的十进制数是 -128。",
+      "options": [],
+      "uid": "q16",
+      "gradable": true,
+      "html": "<p>8位补码 <code>10000000</code> 表示的十进制数是 -128。</p>",
+      "explanation_html": "<p>8位补码的范围是-128~127。10000000按补码规则对应-128，它没有对应的8位原码和反码表示。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 17,
+      "score": 2.0,
+      "answer": "False",
+      "content": "表达式 `0x10 + 010 == 26` 的值为真。",
+      "options": [],
+      "uid": "q17",
+      "gradable": true,
+      "html": "<p>表达式 <code>0x10 + 010 == 26</code> 的值为真。</p>",
+      "explanation_html": "<p>0x10是十六进制16，010是八进制8，和为24，不等于26。把010误读成十进制10才会得到26。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 18,
+      "score": 2.0,
+      "answer": "True",
+      "content": "执行 `string s = \"abc\";` 后，`s.find(\"d\") == string::npos` 的值为真。",
+      "options": [],
+      "uid": "q18",
+      "gradable": true,
+      "html": "<p>执行 <code>string s = \"abc\";</code> 后，<code>s.find(\"d\") == string::npos</code> 的值为真。</p>",
+      "explanation_html": "<p>find找不到子串时返回string::npos。判断是否找到应与string::npos比较，而不是直接与-1比较。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 19,
+      "score": 2.0,
+      "answer": "False",
+      "content": "定义 `int a[5];` 后，`a[5]` 是数组的最后一个元素。",
+      "options": [],
+      "uid": "q19",
+      "gradable": true,
+      "html": "<p>定义 <code>int a[5];</code> 后，<code>a[5]</code> 是数组的最后一个元素。</p>",
+      "explanation_html": "<p>下标从0开始，5个元素的下标是0~4，最后一个是a[4]；a[5]越界访问。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 20,
+      "score": 2.0,
+      "answer": "False",
+      "content": "表达式 `~0 == 0` 的值为真。",
+      "options": [],
+      "uid": "q20",
+      "gradable": true,
+      "html": "<p>表达式 <code>~0 == 0</code> 的值为真。</p>",
+      "explanation_html": "<p>~0把所有位取反，由~a=-a-1得~0=-1，不等于0。注意~与逻辑非!不同，!0才等于1。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 21,
+      "score": 2.0,
+      "answer": "True",
+      "content": "表达式 `(5 ^ 3 ^ 3) == 5` 的值为真。",
+      "options": [],
+      "uid": "q21",
+      "gradable": true,
+      "html": "<p>表达式 <code>(5 ^ 3 ^ 3) == 5</code> 的值为真。</p>",
+      "explanation_html": "<p>同一个数异或两次互相抵消：3^3=0，5^0=5。异或满足交换律和结合律。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 22,
+      "score": 2.0,
+      "answer": "True",
+      "content": "执行 `char c = 'A'; tolower(c);` 后，c 的值仍是 'A'。",
+      "options": [],
+      "uid": "q22",
+      "gradable": true,
+      "html": "<p>执行 <code>char c = 'A'; tolower(c);</code> 后，c 的值仍是 'A'。</p>",
+      "explanation_html": "<p>tolower只是返回转换后的字符，不修改参数本身。需要写c=tolower(c);才能把c改成&#x27;a&#x27;。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 23,
+      "score": 2.0,
+      "answer": "False",
+      "content": "执行 `string s = \"hello\";` 后，`s.substr(2, 100)` 会因为长度超过剩余字符数而出错。",
+      "options": [],
+      "uid": "q23",
+      "gradable": true,
+      "html": "<p>执行 <code>string s = \"hello\";</code> 后，<code>s.substr(2, 100)</code> 会因为长度超过剩余字符数而出错。</p>",
+      "explanation_html": "<p>substr的第二个参数是最多取的字符数，超过剩余长度时只取到字符串末尾，得到&quot;llo&quot;，不会出错。只有起始下标超过字符串长度时才会出错。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 24,
+      "score": 2.0,
+      "answer": "True",
+      "content": "表达式 `(-8 >> 2) == -2 && (-7 >> 2) == -2` 的值为真。",
+      "options": [],
+      "uid": "q24",
+      "gradable": true,
+      "html": "<p>表达式 <code>(-8 &gt;&gt; 2) == -2 &amp;&amp; (-7 &gt;&gt; 2) == -2</code> 的值为真。</p>",
+      "explanation_html": "<p>负数右移是算术右移，高位补1，相当于除以4后向下取整：-8/4=-2，-7/4向下取整也是-2。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 25,
+      "score": 2.0,
+      "answer": "False",
+      "content": "表达式 `string(\"2\") < string(\"10\")` 的值为真。",
+      "options": [],
+      "uid": "q25",
+      "gradable": true,
+      "html": "<p>表达式 <code>string(\"2\") &lt; string(\"10\")</code> 的值为真。</p>",
+      "explanation_html": "<p>string按字典序比较，先比较首字符&#x27;2&#x27;与&#x27;1&#x27;，&#x27;2&#x27;&gt;&#x27;1&#x27;，故&quot;2&quot;&gt;&quot;10&quot;，表达式为假。字符串比较与数值大小无关。</p>\n"
+    },
+    {
+      "type": "program",
+      "id": 26,
+      "score": 25.0,
+      "answer": "",
+      "content": "# 进制转换\n\n## 题目描述\n\n给定十进制整数 $n$ 和进制 $k$，请将 $n$ 转换为 $k$ 进制数并输出。\n\n$10$ 以上的数位用大写字母表示：$10$ 用 `A`，$11$ 用 `B`，……，$15$ 用 `F`。\n\n负数输出时先输出负号 `-`，再输出其绝对值的 $k$ 进制表示。$n=0$ 时输出 `0`。\n\n## 输入格式\n\n一行两个整数 $n$ 和 $k$。\n\n## 输出格式\n\n一行，表示转换结果。\n\n## 样例输入1\n\n```\n255 16\n```\n\n## 样例输出1\n\n```\nFF\n```\n\n## 样例输入2\n\n```\n-13 2\n```\n\n## 样例输出2\n\n```\n-1101\n```\n\n## 样例输入3\n\n```\n0 8\n```\n\n## 样例输出3\n\n```\n0\n```\n\n## 数据范围\n\n$-10^9 \\le n \\le 10^9$，$2 \\le k \\le 16$。",
+      "options": [],
+      "section": "GESP 编程操作题",
+      "uid": "q26",
+      "gradable": false,
+      "html": "<h1>进制转换</h1>\n<h2>题目描述</h2>\n<p>给定十进制整数 $n$ 和进制 $k$，请将 $n$ 转换为 $k$ 进制数并输出。</p>\n<p>$10$ 以上的数位用大写字母表示：$10$ 用 <code>A</code>，$11$ 用 <code>B</code>，……，$15$ 用 <code>F</code>。</p>\n<p>负数输出时先输出负号 <code>-</code>，再输出其绝对值的 $k$ 进制表示。$n=0$ 时输出 <code>0</code>。</p>\n<h2>输入格式</h2>\n<p>一行两个整数 $n$ 和 $k$。</p>\n<h2>输出格式</h2>\n<p>一行，表示转换结果。</p>\n<h2>样例输入1</h2>\n<pre><code>255 16\n</code></pre>\n<h2>样例输出1</h2>\n<pre><code>FF\n</code></pre>\n<h2>样例输入2</h2>\n<pre><code>-13 2\n</code></pre>\n<h2>样例输出2</h2>\n<pre><code>-1101\n</code></pre>\n<h2>样例输入3</h2>\n<pre><code>0 8\n</code></pre>\n<h2>样例输出3</h2>\n<pre><code>0\n</code></pre>\n<h2>数据范围</h2>\n<p>$-10^9 \\le n \\le 10^9$，$2 \\le k \\le 16$。</p>",
+      "explanation_html": "<p>思路：先特判n=0直接输出0；n为负数时先输出负号，再对绝对值转换。对正数反复做除k取余，余数依次是最低位到最高位，先存入数组或字符串，最后逆序输出。余数小于10时对应数字字符，大于等于10时对应大写字母。注意n取到-10^9时绝对值仍在int范围内，但取绝对值前要处理好符号；循环条件用当前值大于0，避免0时输出空串。</p>\n"
+    },
+    {
+      "type": "program",
+      "id": 27,
+      "score": 25.0,
+      "answer": "",
+      "content": "# 数组去重计数\n\n## 题目描述\n\n给定 $n$ 个整数，请统计其中不同数的个数，并找出出现次数最多的数；如果有多个数出现次数相同且最多，输出其中最小的那个。\n\n## 输入格式\n\n第一行一个整数 $n$。\n\n第二行 $n$ 个整数 $a_1, a_2, \\dots, a_n$。\n\n## 输出格式\n\n一行两个整数，分别表示不同数的个数和出现次数最多的数，中间用一个空格隔开。\n\n## 样例输入1\n\n```\n7\n3 1 3 2 1 3 2\n```\n\n## 样例输出1\n\n```\n3 3\n```\n\n## 样例说明1\n\n不同的数有1、2、3共3个；1、2、3各出现2、2、3次，出现次数最多的是3。\n\n## 样例输入2\n\n```\n4\n5 5 5 5\n```\n\n## 样例输出2\n\n```\n1 5\n```\n\n## 样例输入3\n\n```\n6\n2 2 1 1 3 3\n```\n\n## 样例输出3\n\n```\n3 1\n```\n\n## 数据范围\n\n$1 \\le n \\le 10^5$，$0 \\le a_i \\le 10^6$。",
+      "options": [],
+      "section": "GESP 编程操作题",
+      "uid": "q27",
+      "gradable": false,
+      "html": "<h1>数组去重计数</h1>\n<h2>题目描述</h2>\n<p>给定 $n$ 个整数，请统计其中不同数的个数，并找出出现次数最多的数；如果有多个数出现次数相同且最多，输出其中最小的那个。</p>\n<h2>输入格式</h2>\n<p>第一行一个整数 $n$。</p>\n<p>第二行 $n$ 个整数 $a_1, a_2, \\dots, a_n$。</p>\n<h2>输出格式</h2>\n<p>一行两个整数，分别表示不同数的个数和出现次数最多的数，中间用一个空格隔开。</p>\n<h2>样例输入1</h2>\n<pre><code>7\n3 1 3 2 1 3 2\n</code></pre>\n<h2>样例输出1</h2>\n<pre><code>3 3\n</code></pre>\n<h2>样例说明1</h2>\n<p>不同的数有1、2、3共3个；1、2、3各出现2、2、3次，出现次数最多的是3。</p>\n<h2>样例输入2</h2>\n<pre><code>4\n5 5 5 5\n</code></pre>\n<h2>样例输出2</h2>\n<pre><code>1 5\n</code></pre>\n<h2>样例输入3</h2>\n<pre><code>6\n2 2 1 1 3 3\n</code></pre>\n<h2>样例输出3</h2>\n<pre><code>3 1\n</code></pre>\n<h2>数据范围</h2>\n<p>$1 \\le n \\le 10^5$，$0 \\le a_i \\le 10^6$。</p>",
+      "explanation_html": "<p>思路：值域不超过10^6，开一个大小为1000001的计数数组（注意放在全局或静态区，避免局部数组过大），读入每个数时对应计数加1。之后从小到大扫描计数数组：计数大于0的下标个数就是不同数的个数；同时维护出现次数的最大值，由于从小到大扫描且只在次数严格大于当前最大值时更新，并列时保留的自然是最小的数。全部相同时不同数个数为1、众数为该数，注意计数数组要包含下标0和1000000两个端点。</p>\n"
+    }
+  ],
+  "id": "gesp三级_卷4",
+  "warnings": 0,
+  "objective_score": 50.0,
+  "version": "70c9652cb9206427"
+}
