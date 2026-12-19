@@ -1,0 +1,656 @@
+{
+  "title": "GESP C++ 五级 模拟卷5",
+  "category": "GESP",
+  "level": "5",
+  "date": "2026-12",
+  "time_limit": 120,
+  "total_score": 100,
+  "description": "GESP C++ 五级模拟卷5（最难档：双指针链表、同余与欧拉函数、二分单调性、分治逆序对、高精度除法、贪心证明、递推复杂度）",
+  "questions": [
+    {
+      "type": "choice",
+      "id": 1,
+      "score": 2.0,
+      "answer": "B",
+      "content": "单链表结点值依次为 1→2→3→4→5，且 5 的 `next` 指向值为 3 的结点（形成环）。执行下列代码，输出是（ ）。\n\n```cpp\nNode *slow = head, *fast = head;\nint steps = 0;\ndo {\n    slow = slow->next;\n    fast = fast->next->next;\n    steps++;\n} while (slow != fast);\ncout << steps << ' ' << slow->val;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 3",
+          "html": "<p>2 3</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "3 4",
+          "html": "<p>3 4</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "4 3",
+          "html": "<p>4 3</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "5 3",
+          "html": "<p>5 3</p>\n"
+        }
+      ],
+      "uid": "q1",
+      "gradable": true,
+      "html": "<p>单链表结点值依次为 1→2→3→4→5，且 5 的 <code>next</code> 指向值为 3 的结点（形成环）。执行下列代码，输出是（ ）。</p>\n<pre><code>Node *slow = head, *fast = head;\nint steps = 0;\ndo {\n    slow = slow-&gt;next;\n    fast = fast-&gt;next-&gt;next;\n    steps++;\n} while (slow != fast);\ncout &lt;&lt; steps &lt;&lt; &#x27; &#x27; &lt;&lt; slow-&gt;val;\n</code></pre>\n",
+      "explanation_html": "<p>逐轮模拟：第1轮 slow=2、fast=3；第2轮 slow=3、fast=5；第3轮 slow=4、fast 由 5 经 3 到 4，两指针相遇。输出 3 4。注意相遇点一般不是环的入口（入口是 3），这是快慢指针找环最常见的误解。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 2,
+      "score": 2.0,
+      "answer": "C",
+      "content": "单链表为 10→20→30→40→50。下列代码求倒数第 k 个结点（k=2），横线处应填（ ）。\n\n```cpp\nNode *fast = head, *slow = head;\nint k = 2;\nfor (int i = 0; i < k; i++) fast = fast->next;\nwhile (________) {\n    slow = slow->next;\n    fast = fast->next;\n}\ncout << slow->val;   // 应输出 40\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "fast->next != nullptr",
+          "html": "<p>fast-&gt;next != nullptr</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "fast->next->next != nullptr",
+          "html": "<p>fast-&gt;next-&gt;next != nullptr</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "fast != nullptr",
+          "html": "<p>fast != nullptr</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "slow != nullptr",
+          "html": "<p>slow != nullptr</p>\n"
+        }
+      ],
+      "uid": "q2",
+      "gradable": true,
+      "html": "<p>单链表为 10→20→30→40→50。下列代码求倒数第 k 个结点（k=2），横线处应填（ ）。</p>\n<pre><code>Node *fast = head, *slow = head;\nint k = 2;\nfor (int i = 0; i &lt; k; i++) fast = fast-&gt;next;\nwhile (________) {\n    slow = slow-&gt;next;\n    fast = fast-&gt;next;\n}\ncout &lt;&lt; slow-&gt;val;   // 应输出 40\n</code></pre>\n",
+      "explanation_html": "<p>fast 先走 k 步后与 slow 相距 k 个结点；当 fast 走到 nullptr 时，slow 恰好停在倒数第 k 个（40）。填 A 只得到 30（倒数第3个），填 B 得到 20；填 D 会让 slow 越过表尾继续解引用空指针。关键是先行距离与终止条件必须配套：先走 k 步配 fast!=nullptr，先走 k-1 步才配 fast-&gt;next!=nullptr。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 3,
+      "score": 2.0,
+      "answer": "D",
+      "content": "执行下列埃氏筛代码，输出是（ ）。\n\n```cpp\nint n = 30, cnt = 0;\nvector<bool> comp(n + 1, false);\nfor (int i = 2; i * i <= n; i++)\n    if (!comp[i])\n        for (int j = i * i; j <= n; j += i) {\n            comp[j] = true;\n            cnt++;\n        }\ncout << cnt;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "19",
+          "html": "<p>19</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "22",
+          "html": "<p>22</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "28",
+          "html": "<p>28</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "24",
+          "html": "<p>24</p>\n"
+        }
+      ],
+      "uid": "q3",
+      "gradable": true,
+      "html": "<p>执行下列埃氏筛代码，输出是（ ）。</p>\n<pre><code>int n = 30, cnt = 0;\nvector&lt;bool&gt; comp(n + 1, false);\nfor (int i = 2; i * i &lt;= n; i++)\n    if (!comp[i])\n        for (int j = i * i; j &lt;= n; j += i) {\n            comp[j] = true;\n            cnt++;\n        }\ncout &lt;&lt; cnt;\n</code></pre>\n",
+      "explanation_html": "<p>cnt 统计的是标记操作次数（含重复标记），不是合数个数。i=2 标记 4,6,…,30 共14次；i=3 标记 9,12,…,30 共8次；i=5 标记 25,30 共2次，合计24。19 是 30 以内合数的个数（去重后），把“标记次数”误当“合数个数”是本题陷阱。埃氏筛复杂度为 O(n log log n)，正源于这种重复标记。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 4,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行下列代码，输出是（ ）。\n\n```cpp\nint a = -17, b = 5;\ncout << a % b << ' ' << (a % b + b) % b << ' ' << a / b;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "-2 3 -3",
+          "html": "<p>-2 3 -3</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "3 3 -4",
+          "html": "<p>3 3 -4</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "-2 -2 -3",
+          "html": "<p>-2 -2 -3</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "3 3 -3",
+          "html": "<p>3 3 -3</p>\n"
+        }
+      ],
+      "uid": "q4",
+      "gradable": true,
+      "html": "<p>执行下列代码，输出是（ ）。</p>\n<pre><code>int a = -17, b = 5;\ncout &lt;&lt; a % b &lt;&lt; &#x27; &#x27; &lt;&lt; (a % b + b) % b &lt;&lt; &#x27; &#x27; &lt;&lt; a / b;\n</code></pre>\n",
+      "explanation_html": "<p>C++ 整数除法向零取整：-17/5=-3，于是余数 a%b = a-(a/b)*b = -17-(-3)*5 = -2，符号与被除数相同。这与数学上取模得到 3 不同；(a%b+b)%b 把余数规范化到 [0,b) 得到 3。做同余类题目时负数必须先这样处理。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 5,
+      "score": 2.0,
+      "answer": "C",
+      "content": "执行下列代码，输出是（ ）。\n\n```cpp\nlong long n = 360, ans = 1;\nfor (long long p = 2; p * p <= n; p++) {\n    if (n % p == 0) {\n        long long sum = 1, pw = 1;\n        while (n % p == 0) {\n            n /= p;\n            pw *= p;\n            sum += pw;\n        }\n        ans *= sum;\n    }\n}\nif (n > 1) ans *= (1 + n);\ncout << ans;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "24",
+          "html": "<p>24</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "1080",
+          "html": "<p>1080</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "1170",
+          "html": "<p>1170</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "1440",
+          "html": "<p>1440</p>\n"
+        }
+      ],
+      "uid": "q5",
+      "gradable": true,
+      "html": "<p>执行下列代码，输出是（ ）。</p>\n<pre><code>long long n = 360, ans = 1;\nfor (long long p = 2; p * p &lt;= n; p++) {\n    if (n % p == 0) {\n        long long sum = 1, pw = 1;\n        while (n % p == 0) {\n            n /= p;\n            pw *= p;\n            sum += pw;\n        }\n        ans *= sum;\n    }\n}\nif (n &gt; 1) ans *= (1 + n);\ncout &lt;&lt; ans;\n</code></pre>\n",
+      "explanation_html": "<p>360=2^3×3^2×5。代码对每个质因子 p 累加 1+p+…+p^e 再相乘，即约数和公式 (1+2+4+8)(1+3+9)(1+5)=15×13×6=1170。24 是约数个数 (3+1)(2+1)(1+1)，混淆约数个数与约数和是常见错误；循环中 n 被不断缩小，最后剩下的 n=5 是质因子，由 if 补上 (1+5)。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 6,
+      "score": 2.0,
+      "answer": "A",
+      "content": "货物重量依次为 {3,2,2,4,1,4}，必须按顺序装车，每车总重不超过 cap。`check(cap)` 判断能否在至多 3 车内装完。下列二分求最小可行 cap，横线处应填（ ）。\n\n```cpp\nint lo = 4, hi = 16;          // lo=最大单件重, hi=总重\nwhile (lo < hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (check(mid)) ________;\n    else lo = mid + 1;\n}\ncout << lo;                   // 应输出 6\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "hi = mid",
+          "html": "<p>hi = mid</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "hi = mid - 1",
+          "html": "<p>hi = mid - 1</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "lo = mid",
+          "html": "<p>lo = mid</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "lo = mid + 1",
+          "html": "<p>lo = mid + 1</p>\n"
+        }
+      ],
+      "uid": "q6",
+      "gradable": true,
+      "html": "<p>货物重量依次为 {3,2,2,4,1,4}，必须按顺序装车，每车总重不超过 cap。<code>check(cap)</code> 判断能否在至多 3 车内装完。下列二分求最小可行 cap，横线处应填（ ）。</p>\n<pre><code>int lo = 4, hi = 16;          // lo=最大单件重, hi=总重\nwhile (lo &lt; hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (check(mid)) ________;\n    else lo = mid + 1;\n}\ncout &lt;&lt; lo;                   // 应输出 6\n</code></pre>\n",
+      "explanation_html": "<p>cap 越大所需车数越少，可行性关于 cap 单调（小不可行、大可行），可二分答案。mid 可行时答案可能恰好是 mid，必须保留，填 hi=mid。填 hi=mid-1 会把答案 6 排除，最终得到不可行的 5；填 lo=mid 在 lo=15、hi=16 时 mid=15 可行却使 lo 不变，死循环；填 lo=mid+1 会跳过可行区得到 16。最小可行 cap 为 6（3+2 / 2+4 / 1+4）。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 7,
+      "score": 2.0,
+      "answer": "B",
+      "content": "快速排序取第一个元素为基准（pivot），用 Lomuto 划分：依次把其余元素与 pivot 比较。`cnt` 统计比较次数。对已升序的数组 {1,2,3,4,5,6} 排序，cnt 的值是（ ）。\n\n```cpp\nvoid quickSort(vector<int>& a, int l, int r) {\n    if (l >= r) return;\n    int pivot = a[l], i = l;\n    for (int j = l + 1; j <= r; j++) {\n        cnt++;\n        if (a[j] < pivot) { i++; swap(a[i], a[j]); }\n    }\n    swap(a[l], a[i]);\n    quickSort(a, l, i - 1);\n    quickSort(a, i + 1, r);\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "11",
+          "html": "<p>11</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "15",
+          "html": "<p>15</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "21",
+          "html": "<p>21</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "36",
+          "html": "<p>36</p>\n"
+        }
+      ],
+      "uid": "q7",
+      "gradable": true,
+      "html": "<p>快速排序取第一个元素为基准（pivot），用 Lomuto 划分：依次把其余元素与 pivot 比较。<code>cnt</code> 统计比较次数。对已升序的数组 {1,2,3,4,5,6} 排序，cnt 的值是（ ）。</p>\n<pre><code>void quickSort(vector&lt;int&gt;&amp; a, int l, int r) {\n    if (l &gt;= r) return;\n    int pivot = a[l], i = l;\n    for (int j = l + 1; j &lt;= r; j++) {\n        cnt++;\n        if (a[j] &lt; pivot) { i++; swap(a[i], a[j]); }\n    }\n    swap(a[l], a[i]);\n    quickSort(a, l, i - 1);\n    quickSort(a, i + 1, r);\n}\n</code></pre>\n",
+      "explanation_html": "<p>数组已升序且取首元素为基准，pivot 是最小值，划分后左半为空、右半只少一个元素，退化为最坏情况。规模为 m 的划分比较 m-1 次，总次数 5+4+3+2+1=15，即 n(n-1)/2，复杂度 O(n^2)。平均 O(n log n) 不能代替最坏情况分析；随机选基准或三数取中正是为了避免这种退化。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 8,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行下列高精度除法代码，输出是（ ）。\n\n```cpp\nstring s = \"1002003\", q;\nint d = 7, rem = 0;\nfor (char c : s) {\n    rem = rem * 10 + (c - '0');\n    int cur = rem / d;\n    if (!q.empty() || cur != 0) q += char('0' + cur);\n    rem %= d;\n}\nif (q.empty()) q = \"0\";\ncout << q << ' ' << rem;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "0143143 2",
+          "html": "<p>0143143 2</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "143143 2",
+          "html": "<p>143143 2</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "143142 9",
+          "html": "<p>143142 9</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "143143 9",
+          "html": "<p>143143 9</p>\n"
+        }
+      ],
+      "uid": "q8",
+      "gradable": true,
+      "html": "<p>执行下列高精度除法代码，输出是（ ）。</p>\n<pre><code>string s = &quot;1002003&quot;, q;\nint d = 7, rem = 0;\nfor (char c : s) {\n    rem = rem * 10 + (c - &#x27;0&#x27;);\n    int cur = rem / d;\n    if (!q.empty() || cur != 0) q += char(&#x27;0&#x27; + cur);\n    rem %= d;\n}\nif (q.empty()) q = &quot;0&quot;;\ncout &lt;&lt; q &lt;&lt; &#x27; &#x27; &lt;&lt; rem;\n</code></pre>\n",
+      "explanation_html": "<p>逐位试商：1002003÷7=143143 余 2（143143×7=1002001）。第一位 1÷7 商 0，此时 q 为空且 cur=0，不写入，避免商出现前导零；但中间位的 0（如商中的 0 位）因 q 已非空会被保留。每步 rem&lt;d 保证 cur 是 0~9 的一位数字。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 9,
+      "score": 2.0,
+      "answer": "C",
+      "content": "硬币面额 {4,3,1}（数量不限），凑金额 6。`greedy` 为每次取不超过剩余金额的最大面额所需硬币数，`dp` 为最优解。执行结果是（ ）。\n\n```cpp\nvector<int> coins = {4, 3, 1};\nint amount = 6, greedy = 0, rest = amount;\nfor (int c : coins) { greedy += rest / c; rest %= c; }\nvector<int> dp(amount + 1, 1e9);\ndp[0] = 0;\nfor (int x = 1; x <= amount; x++)\n    for (int c : coins)\n        if (x >= c) dp[x] = min(dp[x], dp[x - c] + 1);\ncout << greedy << ' ' << dp[amount];\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 2",
+          "html": "<p>2 2</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "3 3",
+          "html": "<p>3 3</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "3 2",
+          "html": "<p>3 2</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "2 3",
+          "html": "<p>2 3</p>\n"
+        }
+      ],
+      "uid": "q9",
+      "gradable": true,
+      "html": "<p>硬币面额 {4,3,1}（数量不限），凑金额 6。<code>greedy</code> 为每次取不超过剩余金额的最大面额所需硬币数，<code>dp</code> 为最优解。执行结果是（ ）。</p>\n<pre><code>vector&lt;int&gt; coins = {4, 3, 1};\nint amount = 6, greedy = 0, rest = amount;\nfor (int c : coins) { greedy += rest / c; rest %= c; }\nvector&lt;int&gt; dp(amount + 1, 1e9);\ndp[0] = 0;\nfor (int x = 1; x &lt;= amount; x++)\n    for (int c : coins)\n        if (x &gt;= c) dp[x] = min(dp[x], dp[x - c] + 1);\ncout &lt;&lt; greedy &lt;&lt; &#x27; &#x27; &lt;&lt; dp[amount];\n</code></pre>\n",
+      "explanation_html": "<p>贪心先取 4，再取两个 1，共 3 枚；最优是 3+3，共 2 枚，输出 3 2。这说明贪心（局部最优）不保证全局最优：面额含 1 只能保证凑得出，不能保证枚数最少。贪心正确性需要证明（如满足贪心选择性质），找不到证明时应考虑 DP；一个反例即可否定贪心。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 10,
+      "score": 2.0,
+      "answer": "D",
+      "content": "执行下列代码，输出是（ ）。\n\n```cpp\nint cnt = 0;\nint f(int n) {\n    cnt++;\n    if (n <= 1) return n;\n    return f(n - 1) + f(n - 2);\n}\nint main() {\n    int r = f(6);\n    cout << r << ' ' << cnt;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 13",
+          "html": "<p>8 13</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "5 25",
+          "html": "<p>5 25</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "8 31",
+          "html": "<p>8 31</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "8 25",
+          "html": "<p>8 25</p>\n"
+        }
+      ],
+      "uid": "q10",
+      "gradable": true,
+      "html": "<p>执行下列代码，输出是（ ）。</p>\n<pre><code>int cnt = 0;\nint f(int n) {\n    cnt++;\n    if (n &lt;= 1) return n;\n    return f(n - 1) + f(n - 2);\n}\nint main() {\n    int r = f(6);\n    cout &lt;&lt; r &lt;&lt; &#x27; &#x27; &lt;&lt; cnt;\n}\n</code></pre>\n",
+      "explanation_html": "<p>f(6)=8。调用次数满足 C(0)=C(1)=1，C(n)=1+C(n-1)+C(n-2)，依次得 C(2)=3、C(3)=5、C(4)=9、C(5)=15、C(6)=25。注意 cnt 统计包含最初一次在内的全部调用，且子问题大量重复计算，复杂度为指数级；改用递推/记忆化可降为 O(n)。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 11,
+      "score": 2.0,
+      "answer": "B",
+      "content": "递归函数 `dfs(x)` 先输出 x，再递归 `dfs(2x)`、`dfs(2x+1)`（x>7 时返回），输出顺序为 1 2 4 5 3 6 7。改用栈迭代实现时，横线处应填（ ），才能得到相同顺序。\n\n```cpp\nvector<int> st;\nst.push_back(1);\nwhile (!st.empty()) {\n    int x = st.back(); st.pop_back();\n    cout << x << ' ';\n    ________\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "if (2*x <= 7) st.push_back(2*x); if (2*x+1 <= 7) st.push_back(2*x+1);",
+          "html": "<p>if (2*x &lt;= 7) st.push_back(2*x); if (2*x+1 &lt;= 7) st.push_back(2*x+1);</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "if (2*x+1 <= 7) st.push_back(2*x+1); if (2*x <= 7) st.push_back(2*x);",
+          "html": "<p>if (2*x+1 &lt;= 7) st.push_back(2*x+1); if (2*x &lt;= 7) st.push_back(2*x);</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "if (2*x <= 7) st.push_back(2*x);",
+          "html": "<p>if (2*x &lt;= 7) st.push_back(2*x);</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "if (2*x+1 <= 7) st.push_back(2*x+1);",
+          "html": "<p>if (2*x+1 &lt;= 7) st.push_back(2*x+1);</p>\n"
+        }
+      ],
+      "uid": "q11",
+      "gradable": true,
+      "html": "<p>递归函数 <code>dfs(x)</code> 先输出 x，再递归 <code>dfs(2x)</code>、<code>dfs(2x+1)</code>（x&gt;7 时返回），输出顺序为 1 2 4 5 3 6 7。改用栈迭代实现时，横线处应填（ ），才能得到相同顺序。</p>\n<pre><code>vector&lt;int&gt; st;\nst.push_back(1);\nwhile (!st.empty()) {\n    int x = st.back(); st.pop_back();\n    cout &lt;&lt; x &lt;&lt; &#x27; &#x27;;\n    ________\n}\n</code></pre>\n",
+      "explanation_html": "<p>栈是后进先出，要先处理左孩子 2x，就必须后压入左孩子，即先压右孩子 2x+1、再压左孩子 2x。填 A 得到镜像顺序 1 3 7 6 2 5 4；填 C、D 会漏掉一半结点。递归改迭代时，入栈顺序与递归调用顺序相反，这是最常见的坑。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 12,
+      "score": 2.0,
+      "answer": "C",
+      "content": "执行下列代码，输出是（ ）。\n\n```cpp\nvector<int> a = {1, 3, 3, 3, 5, 7};\nauto lb = [&](int target) {\n    int lo = 0, hi = (int)a.size();   // 答案在 [lo, hi) 中\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] < target) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo;\n};\ncout << lb(3) << ' ' << lb(4);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 4",
+          "html": "<p>3 4</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "1 3",
+          "html": "<p>1 3</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "1 4",
+          "html": "<p>1 4</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "2 4",
+          "html": "<p>2 4</p>\n"
+        }
+      ],
+      "uid": "q12",
+      "gradable": true,
+      "html": "<p>执行下列代码，输出是（ ）。</p>\n<pre><code>vector&lt;int&gt; a = {1, 3, 3, 3, 5, 7};\nauto lb = [&amp;](int target) {\n    int lo = 0, hi = (int)a.size();   // 答案在 [lo, hi) 中\n    while (lo &lt; hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] &lt; target) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo;\n};\ncout &lt;&lt; lb(3) &lt;&lt; &#x27; &#x27; &lt;&lt; lb(4);\n</code></pre>\n",
+      "explanation_html": "<p>这是 lower_bound：返回第一个 ≥target 的位置。lb(3)=1（第一个 3 的下标，不是任意一个 3）；lb(4)=4（4 应插入的位置）。关键在 hi 是开区间上界、a[mid]&gt;=target 时 hi=mid 保留 mid；mid 写成 lo+(hi-lo)/2 还可避免 (lo+hi)/2 在大下标时溢出。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 13,
+      "score": 2.0,
+      "answer": "D",
+      "content": "两数的质因数指数如下表（质数 2,3,5,7 对应指数），执行代码输出是（ ）。\n\n```cpp\nint p[4]  = {2, 3, 5, 7};\nint ea[4] = {3, 2, 1, 0};   // a = 2^3 * 3^2 * 5\nint eb[4] = {1, 4, 0, 1};   // b = 2 * 3^4 * 7\nlong long g = 1, l = 1;\nfor (int i = 0; i < 4; i++) {\n    for (int e = 0; e < min(ea[i], eb[i]); e++) g *= p[i];\n    for (int e = 0; e < max(ea[i], eb[i]); e++) l *= p[i];\n}\ncout << g << ' ' << l;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "18 7560",
+          "html": "<p>18 7560</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "54 22680",
+          "html": "<p>54 22680</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "22680 18",
+          "html": "<p>22680 18</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "18 22680",
+          "html": "<p>18 22680</p>\n"
+        }
+      ],
+      "uid": "q13",
+      "gradable": true,
+      "html": "<p>两数的质因数指数如下表（质数 2,3,5,7 对应指数），执行代码输出是（ ）。</p>\n<pre><code>int p[4]  = {2, 3, 5, 7};\nint ea[4] = {3, 2, 1, 0};   // a = 2^3 * 3^2 * 5\nint eb[4] = {1, 4, 0, 1};   // b = 2 * 3^4 * 7\nlong long g = 1, l = 1;\nfor (int i = 0; i &lt; 4; i++) {\n    for (int e = 0; e &lt; min(ea[i], eb[i]); e++) g *= p[i];\n    for (int e = 0; e &lt; max(ea[i], eb[i]); e++) l *= p[i];\n}\ncout &lt;&lt; g &lt;&lt; &#x27; &#x27; &lt;&lt; l;\n</code></pre>\n",
+      "explanation_html": "<p>唯一分解下，gcd 取每个质因子指数的较小者：2^1×3^2=18；lcm 取较大者：2^3×3^4×5×7=22680。把 min/max 用反会得到选项 C；且恒有 g×l=a×b 可用来验算（18×22680=360×1134）。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 14,
+      "score": 2.0,
+      "answer": "B",
+      "content": "用归并排序统计逆序对（i<j 且 a[i]>a[j]，相等不算）。合并左右两半时代码如下，对数组 {2,2,1} 统计结果应为 2。横线处应填（ ）。\n\n```cpp\nwhile (i <= mid && j <= r) {\n    if (a[i] ________ a[j]) {\n        tmp[k++] = a[i++];\n    } else {\n        tmp[k++] = a[j++];\n        inv += mid - i + 1;   // 左半剩余元素都大于 a[j]\n    }\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "<",
+          "html": "<p>&lt;</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "<=",
+          "html": "<p>&lt;=</p>\n"
+        },
+        {
+          "key": "C",
+          "text": ">=",
+          "html": "<p>&gt;=</p>\n"
+        },
+        {
+          "key": "D",
+          "text": ">",
+          "html": "<p>&gt;</p>\n"
+        }
+      ],
+      "uid": "q14",
+      "gradable": true,
+      "html": "<p>用归并排序统计逆序对（i&lt;j 且 a[i]&gt;a[j]，相等不算）。合并左右两半时代码如下，对数组 {2,2,1} 统计结果应为 2。横线处应填（ ）。</p>\n<pre><code>while (i &lt;= mid &amp;&amp; j &lt;= r) {\n    if (a[i] ________ a[j]) {\n        tmp[k++] = a[i++];\n    } else {\n        tmp[k++] = a[j++];\n        inv += mid - i + 1;   // 左半剩余元素都大于 a[j]\n    }\n}\n</code></pre>\n",
+      "explanation_html": "<p>相等时必须先取左半元素（&lt;=），否则相等的数对会被误计为逆序：填 &lt; 时两个 2 也被计数，结果变成 3。填 &gt;= 或 &gt; 则合并顺序错误，数组排不有序、计数也错（分别为 0 和 1）。&lt;= 同时保证归并排序的稳定性。正确逆序对为两个 2 分别与 1 构成的 2 对。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 15,
+      "score": 2.0,
+      "answer": "D",
+      "content": "某分治算法复杂度满足 T(n)=2T(n/2)+O(n log n)，T(1)=O(1)。其时间复杂度为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(n log n)",
+          "html": "<p>O(n log n)</p>\n"
+        },
+        {
+          "key": "B",
+          "text": "O(n^2)",
+          "html": "<p>O(n^2)</p>\n"
+        },
+        {
+          "key": "C",
+          "text": "O(log^2 n)",
+          "html": "<p>O(log^2 n)</p>\n"
+        },
+        {
+          "key": "D",
+          "text": "O(n log^2 n)",
+          "html": "<p>O(n log^2 n)</p>\n"
+        }
+      ],
+      "uid": "q15",
+      "gradable": true,
+      "html": "<p>某分治算法复杂度满足 T(n)=2T(n/2)+O(n log n)，T(1)=O(1)。其时间复杂度为（ ）。</p>\n",
+      "explanation_html": "<p>按层展开：第 k 层有 2^k 个规模 n/2^k 的子问题，合并代价合计 2^k×(n/2^k)log(n/2^k)=n(log n-k)。共 log n 层求和，n×(log n+(log n-1)+…+1)=Θ(n log^2 n)。只看顶层 n log n 就下结论会漏掉每层都多一个 log 因子；主定理中 f(n)=n log n 比 n^{log_2 2}=n 大一个 log 因子，同样得到 Θ(n log^2 n)。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 16,
+      "score": 2.0,
+      "answer": "True",
+      "content": "用快慢指针判断单链表是否有环：slow 每次走1步、fast 每次走2步。若有环，两指针必在环内相遇；若无环，fast 会先到达 nullptr（判断时需先检查 fast 与 fast->next 非空）。",
+      "options": [],
+      "uid": "q16",
+      "gradable": true,
+      "html": "<p>用快慢指针判断单链表是否有环：slow 每次走1步、fast 每次走2步。若有环，两指针必在环内相遇；若无环，fast 会先到达 nullptr（判断时需先检查 fast 与 fast-&gt;next 非空）。</p>\n",
+      "explanation_html": "<p>正确。进入环后 fast 每轮比 slow 多走1步，相对距离每轮缩小1，必然相遇；无环时 fast 先到表尾。实现时要写 while (fast &amp;&amp; fast-&gt;next)，否则 fast-&gt;next-&gt;next 会解引用空指针。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 17,
+      "score": 2.0,
+      "answer": "False",
+      "content": "埃氏筛标记质数 p 的倍数时必须从 2p 开始标记，从 p*p 开始会漏掉合数。",
+      "options": [],
+      "uid": "q17",
+      "gradable": true,
+      "html": "<p>埃氏筛标记质数 p 的倍数时必须从 2p 开始标记，从 p*p 开始会漏掉合数。</p>\n",
+      "explanation_html": "<p>错误。小于 p*p 的 p 的倍数形如 p×q（q&lt;p），已有更小的质因子 q，在处理 q 时已被标记，所以从 p*p 开始不漏，且减少重复标记。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 18,
+      "score": 2.0,
+      "answer": "False",
+      "content": "只要能写出一个 check(x) 判断 x 是否可行，就可以用二分答案求最小可行 x。",
+      "options": [],
+      "uid": "q18",
+      "gradable": true,
+      "html": "<p>只要能写出一个 check(x) 判断 x 是否可行，就可以用二分答案求最小可行 x。</p>\n",
+      "explanation_html": "<p>错误。二分答案的前提是可行性关于 x 单调（可行集合是 [x0,+∞) 或 (-∞,x0] 这样的区间）。若可行与不可行交错出现，二分会跳过答案。写 check 前必须先证明单调性。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 19,
+      "score": 2.0,
+      "answer": "True",
+      "content": "若 gcd(m,n)=1，则 φ(mn)=φ(m)φ(n)，其中 φ 为欧拉函数。",
+      "options": [],
+      "uid": "q19",
+      "gradable": true,
+      "html": "<p>若 gcd(m,n)=1，则 φ(mn)=φ(m)φ(n)，其中 φ 为欧拉函数。</p>\n",
+      "explanation_html": "<p>正确。欧拉函数是积性函数，但仅对互质的 m、n 成立；不互质时不能直接拆，如 φ(12)=4，而 φ(2)φ(6)=1×2=2。求 φ 一般先质因数分解再用 φ(n)=n∏(1-1/p)。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 20,
+      "score": 2.0,
+      "answer": "True",
+      "content": "归并排序合并时，左右两半元素相等则先取左半，这样排序是稳定的；标准数组实现需要 O(n) 辅助空间。",
+      "options": [],
+      "uid": "q20",
+      "gradable": true,
+      "html": "<p>归并排序合并时，左右两半元素相等则先取左半，这样排序是稳定的；标准数组实现需要 O(n) 辅助空间。</p>\n",
+      "explanation_html": "<p>正确。相等先取左半保持了相同元素的原相对顺序，即稳定；合并需要与原数组同规模的临时数组，辅助空间 O(n)。这也是它与原地快速排序的区别之一。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 21,
+      "score": 2.0,
+      "answer": "False",
+      "content": "快速排序平均复杂度为 O(n log n)，所以无论输入如何，其复杂度都是 O(n log n)。",
+      "options": [],
+      "uid": "q21",
+      "gradable": true,
+      "html": "<p>快速排序平均复杂度为 O(n log n)，所以无论输入如何，其复杂度都是 O(n log n)。</p>\n",
+      "explanation_html": "<p>错误。取首元素为基准且输入已升序（或降序）时，每次划分一边为空，退化为 O(n^2)。平均复杂度不等于最坏复杂度；随机选基准可使最坏情况以极低概率出现。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 22,
+      "score": 2.0,
+      "answer": "False",
+      "content": "硬币面额包含 1 时，每次取不超过剩余金额的最大面额，一定能用最少硬币凑出任意金额。",
+      "options": [],
+      "uid": "q22",
+      "gradable": true,
+      "html": "<p>硬币面额包含 1 时，每次取不超过剩余金额的最大面额，一定能用最少硬币凑出任意金额。</p>\n",
+      "explanation_html": "<p>错误。面额含 1 只保证凑得出。反例：面额 {4,3,1} 凑 6，贪心用 4+1+1 共3枚，最优 3+3 共2枚。贪心需要证明贪心选择性质，否则应用动态规划。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 23,
+      "score": 2.0,
+      "answer": "True",
+      "content": "高精度数除以一位数 d 时，每一步的余数 rem 都满足 rem<d，因此 rem*10+当前位数字 除以 d 得到的商一定是一位数字（0~9）。",
+      "options": [],
+      "uid": "q23",
+      "gradable": true,
+      "html": "<p>高精度数除以一位数 d 时，每一步的余数 rem 都满足 rem&lt;d，因此 rem*10+当前位数字 除以 d 得到的商一定是一位数字（0~9）。</p>\n",
+      "explanation_html": "<p>正确。rem≤d-1，故 rem*10+digit ≤10(d-1)+9=10d-1&lt;10d，商至多 9。这正是逐位试商成立的原因；同时要注意商的前导零处理。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 24,
+      "score": 2.0,
+      "answer": "True",
+      "content": "递推式 T(n)=T(n/2)+O(1)、T(1)=O(1) 的解为 T(n)=O(log n)。",
+      "options": [],
+      "uid": "q24",
+      "gradable": true,
+      "html": "<p>递推式 T(n)=T(n/2)+O(1)、T(1)=O(1) 的解为 T(n)=O(log n)。</p>\n",
+      "explanation_html": "<p>正确。每层规模减半、代价 O(1)，共 log n 层，总代价 O(log n)，二分查找即属此类。注意与 T(n)=2T(n/2)+O(1)=O(n) 区分：子问题个数不同，结论完全不同。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 25,
+      "score": 2.0,
+      "answer": "False",
+      "content": "单链表中只要拿到指向某结点的指针，就总能在 O(1) 时间内删除该结点本身（包括尾结点），且不影响其他结点的有效性。",
+      "options": [],
+      "uid": "q25",
+      "gradable": true,
+      "html": "<p>单链表中只要拿到指向某结点的指针，就总能在 O(1) 时间内删除该结点本身（包括尾结点），且不影响其他结点的有效性。</p>\n",
+      "explanation_html": "<p>错误。删除结点需要改其前驱的 next，只给本结点指针找不到前驱；把后继的值拷贝过来再删后继的“技巧”对尾结点无效（无后继），且会使指向后继的指针失效。一般情形仍需 O(n) 找前驱，或在遍历时保留前驱指针。</p>\n"
+    },
+    {
+      "type": "program",
+      "id": 26,
+      "score": 25.0,
+      "answer": "",
+      "content": "### 题目描述\n\n给定正整数 n，求 1, 2, …, n 中与 n 互质的数的个数。两个正整数互质，指它们的最大公约数为 1。\n\n特别地，当 n=1 时，1 与 1 的最大公约数为 1，应计入答案。\n\n### 输入格式\n\n一行一个正整数 n。\n\n### 输出格式\n\n一行一个整数，表示 1..n 中与 n 互质的数的个数。\n\n### 样例 1\n\n输入：\n```\n10\n```\n输出：\n```\n4\n```\n（1、3、7、9 与 10 互质。）\n\n### 样例 2\n\n输入：\n```\n1\n```\n输出：\n```\n1\n```\n\n### 数据范围\n\n1 ≤ n ≤ 10^12。",
+      "options": [],
+      "section": "GESP 编程操作题",
+      "uid": "q26",
+      "gradable": false,
+      "html": "<h3>题目描述</h3>\n<p>给定正整数 n，求 1, 2, …, n 中与 n 互质的数的个数。两个正整数互质，指它们的最大公约数为 1。</p>\n<p>特别地，当 n=1 时，1 与 1 的最大公约数为 1，应计入答案。</p>\n<h3>输入格式</h3>\n<p>一行一个正整数 n。</p>\n<h3>输出格式</h3>\n<p>一行一个整数，表示 1..n 中与 n 互质的数的个数。</p>\n<h3>样例 1</h3>\n<p>输入：</p>\n<pre><code>10\n</code></pre>\n<p>输出：</p>\n<pre><code>4\n</code></pre>\n<p>（1、3、7、9 与 10 互质。）</p>\n<h3>样例 2</h3>\n<p>输入：</p>\n<pre><code>1\n</code></pre>\n<p>输出：</p>\n<pre><code>1\n</code></pre>\n<h3>数据范围</h3>\n<p>1 ≤ n ≤ 10^12。</p>\n",
+      "explanation_html": "<p>所求即欧拉函数 φ(n)。若 n 的不同质因子为 p1,…,pk，则 φ(n)=n×(1-1/p1)×…×(1-1/pk)，只与不同质因子有关、与指数无关。</p>\n<p>n≤10^12，逐个枚举 1..n 求 gcd 不可行；但试除到 sqrt(n)≤10^6 即可完成质因数分解：依次用 p=2,3,4,… 试除剩余的 x，若 p 整除 x，则先令 ans=ans/p×(p-1)（此时 ans 必能被 p 整除，先除后乘避免溢出，ans 全程不超过 10^12，用 long long），再把 x 中的因子 p 全部除尽。循环结束后若 x&gt;1，说明 x 本身是一个质因子，再做一次 ans=ans/x×(x-1)。</p>\n<p>边界 n=1：没有质因子，ans 初值取 n=1 直接输出，符合定义。复杂度 O(sqrt(n))，约 10^6 次试除，可轻松通过；也可只试除 2 和奇数进一步加速。</p>\n"
+    },
+    {
+      "type": "program",
+      "id": 27,
+      "score": 25.0,
+      "answer": "",
+      "content": "### 题目描述\n\n给定一个长度为 n 的整数序列 a1, a2, …, an。若 i<j 且 ai>aj，则称 (ai, aj) 为一个逆序对。求序列中逆序对的总数。相等元素不构成逆序对。\n\n### 输入格式\n\n第一行一个正整数 n。\n第二行 n 个整数 a1, a2, …, an。\n\n### 输出格式\n\n一行一个整数，表示逆序对的总数。\n\n### 样例 1\n\n输入：\n```\n4\n5 2 6 1\n```\n输出：\n```\n4\n```\n（逆序对为 (5,2)、(5,1)、(2,1)、(6,1)。）\n\n### 样例 2\n\n输入：\n```\n3\n2 2 1\n```\n输出：\n```\n2\n```\n（两个 2 相等不算逆序对，只有两个 2 分别与 1 构成逆序对。）\n\n### 数据范围\n\n1 ≤ n ≤ 2×10^5，|ai| ≤ 10^9。",
+      "options": [],
+      "section": "GESP 编程操作题",
+      "uid": "q27",
+      "gradable": false,
+      "html": "<h3>题目描述</h3>\n<p>给定一个长度为 n 的整数序列 a1, a2, …, an。若 i&lt;j 且 ai&gt;aj，则称 (ai, aj) 为一个逆序对。求序列中逆序对的总数。相等元素不构成逆序对。</p>\n<h3>输入格式</h3>\n<p>第一行一个正整数 n。<br />\n第二行 n 个整数 a1, a2, …, an。</p>\n<h3>输出格式</h3>\n<p>一行一个整数，表示逆序对的总数。</p>\n<h3>样例 1</h3>\n<p>输入：</p>\n<pre><code>4\n5 2 6 1\n</code></pre>\n<p>输出：</p>\n<pre><code>4\n</code></pre>\n<p>（逆序对为 (5,2)、(5,1)、(2,1)、(6,1)。）</p>\n<h3>样例 2</h3>\n<p>输入：</p>\n<pre><code>3\n2 2 1\n</code></pre>\n<p>输出：</p>\n<pre><code>2\n</code></pre>\n<p>（两个 2 相等不算逆序对，只有两个 2 分别与 1 构成逆序对。）</p>\n<h3>数据范围</h3>\n<p>1 ≤ n ≤ 2×10^5，|ai| ≤ 10^9。</p>\n",
+      "explanation_html": "<p>n 达 2×10^5，O(n^2) 两两比较约 2×10^10 次，必然超时，需用归并排序分治计数，复杂度 O(n log n)。</p>\n<p>把序列对半分，逆序对分为三类：两端都在左半、都在右半、左端在左半而右端在右半。前两类递归统计；第三类在合并两个已排序的半段时统计：合并时若取右半的元素 a[j]（说明 a[j] 小于左半当前元素），由于左半已有序，左半剩余的全部元素（mid-i+1 个）都大于 a[j]，各与 a[j] 构成一个跨半逆序对，一次加上 mid-i+1。</p>\n<p>两个关键点：一是相等时先取左半元素（比较用 &lt;=），否则相等数对会被误计；二是答案最大约为 n(n-1)/2≈2×10^10，超过 int 范围，必须用 long long。合并需 O(n) 临时数组，递归深度 O(log n)。</p>\n"
+    }
+  ],
+  "id": "gesp五级_卷5",
+  "warnings": 0,
+  "objective_score": 50.0,
+  "version": "41ce36cc2e4c1843"
+}
