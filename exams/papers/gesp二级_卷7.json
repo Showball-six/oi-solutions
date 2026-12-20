@@ -1,0 +1,656 @@
+{
+  "title": "GESP C++ 二级 模拟卷7",
+  "category": "GESP",
+  "level": "2",
+  "date": "2026-12",
+  "time_limit": 90,
+  "total_score": 100,
+  "description": "GESP C++ 二级模拟卷7（常错题型加强：负数取余与整数除法截断、嵌套循环 break/continue 与循环后变量值、ASCII 与类型转换、短路求值、switch 穿透、数位拆分含 0、数学函数与德摩根）",
+  "questions": [
+    {
+      "type": "choice",
+      "id": 1,
+      "score": 2.0,
+      "answer": "B",
+      "content": "某程序运行时反复访问同一批数据，计算机把这批数据临时放在离 CPU 很近、速度很快但容量较小的存储器中。下列说法正确的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "RAM 中的数据在断电后仍能长期保存",
+          "html": "<p>RAM 中的数据在断电后仍能长期保存</p>"
+        },
+        {
+          "key": "B",
+          "text": "Cache 位于 CPU 与内存之间，访问速度通常快于 RAM，但容量通常比 RAM 小",
+          "html": "<p>Cache 位于 CPU 与内存之间，访问速度通常快于 RAM，但容量通常比 RAM 小</p>"
+        },
+        {
+          "key": "C",
+          "text": "程序运行时的临时变量通常存放在 ROM 中",
+          "html": "<p>程序运行时的临时变量通常存放在 ROM 中</p>"
+        },
+        {
+          "key": "D",
+          "text": "硬盘的读写速度通常比 Cache 更快",
+          "html": "<p>硬盘的读写速度通常比 Cache 更快</p>"
+        }
+      ],
+      "uid": "q1",
+      "gradable": true,
+      "html": "<p>某程序运行时反复访问同一批数据，计算机把这批数据临时放在离 CPU 很近、速度很快但容量较小的存储器中。下列说法正确的是（ ）。</p>",
+      "explanation_html": "<p>陷阱在存储层次：Cache 快而小，RAM 断电丢失，ROM 不存放运行时临时变量，硬盘速度远慢于 Cache。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 2,
+      "score": 2.0,
+      "answer": "D",
+      "content": "画流程图时，需要根据“成绩是否大于等于 60”走不同的分支。这个判断框应使用的图形是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "平行四边形",
+          "html": "<p>平行四边形</p>"
+        },
+        {
+          "key": "B",
+          "text": "矩形",
+          "html": "<p>矩形</p>"
+        },
+        {
+          "key": "C",
+          "text": "圆角矩形",
+          "html": "<p>圆角矩形</p>"
+        },
+        {
+          "key": "D",
+          "text": "菱形",
+          "html": "<p>菱形</p>"
+        }
+      ],
+      "uid": "q2",
+      "gradable": true,
+      "html": "<p>画流程图时，需要根据“成绩是否大于等于 60”走不同的分支。这个判断框应使用的图形是（ ）。</p>",
+      "explanation_html": "<p>菱形表示判断；平行四边形表示输入/输出，矩形表示处理，圆角矩形表示开始/结束。不要把输入输出框与判断框混淆。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 3,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行以下代码段，输出是（ ）。\n\n```cpp\nint a = -23, b = 6;\ncout << a / b << ' ' << a % b << ' ' << (a % b < 0);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "-3 -5 1",
+          "html": "<p>-3 -5 1</p>"
+        },
+        {
+          "key": "B",
+          "text": "-4 1 0",
+          "html": "<p>-4 1 0</p>"
+        },
+        {
+          "key": "C",
+          "text": "-3 5 0",
+          "html": "<p>-3 5 0</p>"
+        },
+        {
+          "key": "D",
+          "text": "-4 -5 1",
+          "html": "<p>-4 -5 1</p>"
+        }
+      ],
+      "uid": "q3",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出是（ ）。</p>\n<pre><code class=\"language-cpp\">int a = -23, b = 6;\ncout &lt;&lt; a / b &lt;&lt; ' ' &lt;&lt; a % b &lt;&lt; ' ' &lt;&lt; (a % b &lt; 0);\n</code></pre>",
+      "explanation_html": "<p>C++ 整数除法向零截断：-23/6=-3；余数符号与被除数相同，-23%6=-5，故第三项为 1。按向下取整会误得 -4 和 1。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 4,
+      "score": 2.0,
+      "answer": "C",
+      "content": "执行以下代码段，输出是（ ）。\n\n```cpp\nint cnt = 0, s = 0;\nfor (int i = 1; i <= 5; i++)\n    for (int j = i + 1; j <= 5; j++) {\n        cnt++;\n        s += j - i;\n    }\ncout << cnt << ' ' << s;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "15 20",
+          "html": "<p>15 20</p>"
+        },
+        {
+          "key": "B",
+          "text": "10 25",
+          "html": "<p>10 25</p>"
+        },
+        {
+          "key": "C",
+          "text": "10 20",
+          "html": "<p>10 20</p>"
+        },
+        {
+          "key": "D",
+          "text": "15 30",
+          "html": "<p>15 30</p>"
+        }
+      ],
+      "uid": "q4",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出是（ ）。</p>\n<pre><code class=\"language-cpp\">int cnt = 0, s = 0;\nfor (int i = 1; i &lt;= 5; i++)\n    for (int j = i + 1; j &lt;= 5; j++) {\n        cnt++;\n        s += j - i;\n    }\ncout &lt;&lt; cnt &lt;&lt; ' ' &lt;&lt; s;\n</code></pre>",
+      "explanation_html": "<p>内层从 i+1 开始，数对 (i,j) 满足 i&lt;j，共 4+3+2+1=10 对；差依次累计为 10+6+3+1=20。把内层起点看成 1 或 i 都会多算。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 5,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下代码段，输出是（ ）。\n\n```cpp\nint cnt = 0, sum = 0;\nfor (int i = 1; i <= 4; i++)\n    for (int j = 1; j <= 5; j++) {\n        if (j == 2) continue;\n        if (j == 4) break;\n        cnt++;\n        sum += i * j;\n    }\ncout << cnt << ' ' << sum;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "12 90",
+          "html": "<p>12 90</p>"
+        },
+        {
+          "key": "B",
+          "text": "8 40",
+          "html": "<p>8 40</p>"
+        },
+        {
+          "key": "C",
+          "text": "2 4",
+          "html": "<p>2 4</p>"
+        },
+        {
+          "key": "D",
+          "text": "8 30",
+          "html": "<p>8 30</p>"
+        }
+      ],
+      "uid": "q5",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出是（ ）。</p>\n<pre><code class=\"language-cpp\">int cnt = 0, sum = 0;\nfor (int i = 1; i &lt;= 4; i++)\n    for (int j = 1; j &lt;= 5; j++) {\n        if (j == 2) continue;\n        if (j == 4) break;\n        cnt++;\n        sum += i * j;\n    }\ncout &lt;&lt; cnt &lt;&lt; ' ' &lt;&lt; sum;\n</code></pre>",
+      "explanation_html": "<p>每轮外层中 j=2 被 continue 跳过，j=4 时 break 只结束内层，实际取 j=1、3。共 4×2=8 次，sum=(1+3)×(1+2+3+4)=40。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 6,
+      "score": 2.0,
+      "answer": "D",
+      "content": "执行以下代码段，输出是（ ）。\n\n```cpp\nint i, j;\nfor (i = 1; i <= 3; i++)\n    for (j = 1; j <= 5; j++)\n        if (j == 3) break;\ncout << i << ' ' << j;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 3",
+          "html": "<p>3 3</p>"
+        },
+        {
+          "key": "B",
+          "text": "4 5",
+          "html": "<p>4 5</p>"
+        },
+        {
+          "key": "C",
+          "text": "3 5",
+          "html": "<p>3 5</p>"
+        },
+        {
+          "key": "D",
+          "text": "4 3",
+          "html": "<p>4 3</p>"
+        }
+      ],
+      "uid": "q6",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出是（ ）。</p>\n<pre><code class=\"language-cpp\">int i, j;\nfor (i = 1; i &lt;= 3; i++)\n    for (j = 1; j &lt;= 5; j++)\n        if (j == 3) break;\ncout &lt;&lt; i &lt;&lt; ' ' &lt;&lt; j;\n</code></pre>",
+      "explanation_html": "<p>内层每次在 j=3 时 break，j 残留为 3；外层最后一次 i=3 执行完后 i 自增到 4，条件不成立才退出，故输出 4 3。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 7,
+      "score": 2.0,
+      "answer": "C",
+      "content": "执行以下代码段，输出是（ ）。\n\n```cpp\nchar c = '7';\nint x = c - '0';\nchar d = char('A' + x - 2);\ncout << x << ' ' << d << ' ' << ('a' - 'A');\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "7 G 32",
+          "html": "<p>7 G 32</p>"
+        },
+        {
+          "key": "B",
+          "text": "55 F 32",
+          "html": "<p>55 F 32</p>"
+        },
+        {
+          "key": "C",
+          "text": "7 F 32",
+          "html": "<p>7 F 32</p>"
+        },
+        {
+          "key": "D",
+          "text": "7 F 26",
+          "html": "<p>7 F 26</p>"
+        }
+      ],
+      "uid": "q7",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出是（ ）。</p>\n<pre><code class=\"language-cpp\">char c = '7';\nint x = c - '0';\nchar d = char('A' + x - 2);\ncout &lt;&lt; x &lt;&lt; ' ' &lt;&lt; d &lt;&lt; ' ' &lt;&lt; ('a' - 'A');\n</code></pre>",
+      "explanation_html": "<p>&#x27;7&#x27;-&#x27;0&#x27; 得到数字 7 而不是 ASCII 码 55；&#x27;A&#x27;+5 是 &#x27;F&#x27;；小写字母与对应大写字母的 ASCII 码相差 32。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 8,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行以下代码段，输出是（ ）。\n\n```cpp\ndouble x = 7 / 2;\nint y = x * 2;\ndouble z = 7.0 / 2;\ncout << x << ' ' << y << ' ' << z;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 6 3.5",
+          "html": "<p>3 6 3.5</p>"
+        },
+        {
+          "key": "B",
+          "text": "3.5 7 3.5",
+          "html": "<p>3.5 7 3.5</p>"
+        },
+        {
+          "key": "C",
+          "text": "3 7 3.5",
+          "html": "<p>3 7 3.5</p>"
+        },
+        {
+          "key": "D",
+          "text": "3.5 6 3",
+          "html": "<p>3.5 6 3</p>"
+        }
+      ],
+      "uid": "q8",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出是（ ）。</p>\n<pre><code class=\"language-cpp\">double x = 7 / 2;\nint y = x * 2;\ndouble z = 7.0 / 2;\ncout &lt;&lt; x &lt;&lt; ' ' &lt;&lt; y &lt;&lt; ' ' &lt;&lt; z;\n</code></pre>",
+      "explanation_html": "<p>7/2 是整数除法，先得到 3 再赋给 double，丢失的 0.5 不会回来，故 y=6；7.0/2 才是浮点除法，结果 3.5。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 9,
+      "score": 2.0,
+      "answer": "D",
+      "content": "执行以下代码段，输出是（ ）。\n\n```cpp\nint a = 0, b = 0;\nif (a && ++b) cout << 1;\nif (!a || ++b) cout << 2;\ncout << ' ' << a << ' ' << b;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 0 2",
+          "html": "<p>2 0 2</p>"
+        },
+        {
+          "key": "B",
+          "text": "2 1 0",
+          "html": "<p>2 1 0</p>"
+        },
+        {
+          "key": "C",
+          "text": "2 0 1",
+          "html": "<p>2 0 1</p>"
+        },
+        {
+          "key": "D",
+          "text": "2 0 0",
+          "html": "<p>2 0 0</p>"
+        }
+      ],
+      "uid": "q9",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出是（ ）。</p>\n<pre><code class=\"language-cpp\">int a = 0, b = 0;\nif (a &amp;&amp; ++b) cout &lt;&lt; 1;\nif (!a || ++b) cout &lt;&lt; 2;\ncout &lt;&lt; ' ' &lt;&lt; a &lt;&lt; ' ' &lt;&lt; b;\n</code></pre>",
+      "explanation_html": "<p>短路求值：a 为 0 时 &amp;&amp; 右侧的 ++b 不执行；!a 为真时 || 右侧的 ++b 也不执行，所以只输出 2，b 仍为 0。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 10,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下代码段，输出是（ ）。\n\n```cpp\nchar grade = 'B';\nswitch (grade) {\n    case 'A': cout << 1;\n    case 'B': cout << 2;\n    case 'C': cout << 3; break;\n    default: cout << 4;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "html": "<p>2</p>"
+        },
+        {
+          "key": "B",
+          "text": "23",
+          "html": "<p>23</p>"
+        },
+        {
+          "key": "C",
+          "text": "234",
+          "html": "<p>234</p>"
+        },
+        {
+          "key": "D",
+          "text": "3",
+          "html": "<p>3</p>"
+        }
+      ],
+      "uid": "q10",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出是（ ）。</p>\n<pre><code class=\"language-cpp\">char grade = 'B';\nswitch (grade) {\n    case 'A': cout &lt;&lt; 1;\n    case 'B': cout &lt;&lt; 2;\n    case 'C': cout &lt;&lt; 3; break;\n    default: cout &lt;&lt; 4;\n}\n</code></pre>",
+      "explanation_html": "<p>从 case &#x27;B&#x27; 进入后没有 break，会穿透执行 case &#x27;C&#x27; 的语句，遇到 break 才停，故输出 23，不会执行 default。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 11,
+      "score": 2.0,
+      "answer": "C",
+      "content": "以下代码段统计 1 到 30 中能被 3 整除但不能被 5 整除的数的个数，输出应为 8。横线处应填入（ ）。\n\n```cpp\nint cnt = 0;\nfor (int i = 1; i <= 30; i++)\n    if (____) cnt++;\ncout << cnt;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "i % 3 == 0 || i % 5 != 0",
+          "html": "<p>i % 3 == 0 || i % 5 != 0</p>"
+        },
+        {
+          "key": "B",
+          "text": "i % 3 == 0 && i % 5 == 0",
+          "html": "<p>i % 3 == 0 &amp;&amp; i % 5 == 0</p>"
+        },
+        {
+          "key": "C",
+          "text": "i % 3 == 0 && i % 5 != 0",
+          "html": "<p>i % 3 == 0 &amp;&amp; i % 5 != 0</p>"
+        },
+        {
+          "key": "D",
+          "text": "i % 3 != 0 && i % 5 != 0",
+          "html": "<p>i % 3 != 0 &amp;&amp; i % 5 != 0</p>"
+        }
+      ],
+      "uid": "q11",
+      "gradable": true,
+      "html": "<p>以下代码段统计 1 到 30 中能被 3 整除但不能被 5 整除的数的个数，输出应为 8。横线处应填入（ ）。</p>\n<pre><code class=\"language-cpp\">int cnt = 0;\nfor (int i = 1; i &lt;= 30; i++)\n    if (____) cnt++;\ncout &lt;&lt; cnt;\n</code></pre>",
+      "explanation_html": "<p>两个条件须同时成立，用 &amp;&amp; 连接；“不能被 5 整除”是 i%5!=0。满足的数是 3、6、9、12、18、21、24、27，共 8 个，注意 15、30 被排除。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 12,
+      "score": 2.0,
+      "answer": "A",
+      "content": "执行以下代码段，输出是（ ）。\n\n```cpp\nfor (int i = 1; i <= 4; i++) {\n    for (int j = 1; j <= i; j++)\n        cout << i + j - 1;\n    cout << endl;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1\n23\n345\n4567",
+          "html": "<p>1\n23\n345\n4567</p>"
+        },
+        {
+          "key": "B",
+          "text": "1\n12\n123\n1234",
+          "html": "<p>1\n12\n123\n1234</p>"
+        },
+        {
+          "key": "C",
+          "text": "1\n23\n34\n45",
+          "html": "<p>1\n23\n34\n45</p>"
+        },
+        {
+          "key": "D",
+          "text": "12\n234\n3456\n45678",
+          "html": "<p>12\n234\n3456\n45678</p>"
+        }
+      ],
+      "uid": "q12",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出是（ ）。</p>\n<pre><code class=\"language-cpp\">for (int i = 1; i &lt;= 4; i++) {\n    for (int j = 1; j &lt;= i; j++)\n        cout &lt;&lt; i + j - 1;\n    cout &lt;&lt; endl;\n}\n</code></pre>",
+      "explanation_html": "<p>第 i 行有 i 个数，j 从 1 到 i，输出 i+j-1：第 1 行 1，第 2 行 23，第 3 行 345，第 4 行 4567。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 13,
+      "score": 2.0,
+      "answer": "B",
+      "content": "执行以下代码段，输出是（ ）。\n\n```cpp\nint n = 10020, cnt = 0, sum = 0, rev = 0;\nwhile (n > 0) {\n    int d = n % 10;\n    if (d == 0) cnt++;\n    sum += d;\n    rev = rev * 10 + d;\n    n /= 10;\n}\ncout << cnt << ' ' << sum << ' ' << rev;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 3 2001",
+          "html": "<p>2 3 2001</p>"
+        },
+        {
+          "key": "B",
+          "text": "3 3 2001",
+          "html": "<p>3 3 2001</p>"
+        },
+        {
+          "key": "C",
+          "text": "3 3 1200",
+          "html": "<p>3 3 1200</p>"
+        },
+        {
+          "key": "D",
+          "text": "3 6 2001",
+          "html": "<p>3 6 2001</p>"
+        }
+      ],
+      "uid": "q13",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出是（ ）。</p>\n<pre><code class=\"language-cpp\">int n = 10020, cnt = 0, sum = 0, rev = 0;\nwhile (n &gt; 0) {\n    int d = n % 10;\n    if (d == 0) cnt++;\n    sum += d;\n    rev = rev * 10 + d;\n    n /= 10;\n}\ncout &lt;&lt; cnt &lt;&lt; ' ' &lt;&lt; sum &lt;&lt; ' ' &lt;&lt; rev;\n</code></pre>",
+      "explanation_html": "<p>10020 的各位是 1、0、0、2、0，含 3 个 0，数位和为 3；从个位起拼反转数时开头的 0 被自然丢掉，得到 2001。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 14,
+      "score": 2.0,
+      "answer": "D",
+      "content": "以下代码段已包含所需的数学函数头文件。执行后输出是（ ）。\n\n```cpp\ndouble x = -2.3;\ncout << floor(x) << ' ' << ceil(x) << ' ' << round(2.5) << ' ' << (int)sqrt(20);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "-2 -3 3 4",
+          "html": "<p>-2 -3 3 4</p>"
+        },
+        {
+          "key": "B",
+          "text": "-3 -2 2 5",
+          "html": "<p>-3 -2 2 5</p>"
+        },
+        {
+          "key": "C",
+          "text": "-2 -2 3 4",
+          "html": "<p>-2 -2 3 4</p>"
+        },
+        {
+          "key": "D",
+          "text": "-3 -2 3 4",
+          "html": "<p>-3 -2 3 4</p>"
+        }
+      ],
+      "uid": "q14",
+      "gradable": true,
+      "html": "<p>以下代码段已包含所需的数学函数头文件。执行后输出是（ ）。</p>\n<pre><code class=\"language-cpp\">double x = -2.3;\ncout &lt;&lt; floor(x) &lt;&lt; ' ' &lt;&lt; ceil(x) &lt;&lt; ' ' &lt;&lt; round(2.5) &lt;&lt; ' ' &lt;&lt; (int)sqrt(20);\n</code></pre>",
+      "explanation_html": "<p>负数取整方向最易错：floor(-2.3) 向下取 -3，ceil(-2.3) 向上取 -2；round(2.5)=3；sqrt(20) 约 4.47，强制转换截断为 4。</p>\n"
+    },
+    {
+      "type": "choice",
+      "id": 15,
+      "score": 2.0,
+      "answer": "C",
+      "content": "条件 !(score >= 60 && score <= 100) 与下列哪个条件等价（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "score < 60 && score > 100",
+          "html": "<p>score &lt; 60 &amp;&amp; score &gt; 100</p>"
+        },
+        {
+          "key": "B",
+          "text": "score <= 60 || score >= 100",
+          "html": "<p>score &lt;= 60 || score &gt;= 100</p>"
+        },
+        {
+          "key": "C",
+          "text": "score < 60 || score > 100",
+          "html": "<p>score &lt; 60 || score &gt; 100</p>"
+        },
+        {
+          "key": "D",
+          "text": "score >= 60 && score <= 100",
+          "html": "<p>score &gt;= 60 &amp;&amp; score &lt;= 100</p>"
+        }
+      ],
+      "uid": "q15",
+      "gradable": true,
+      "html": "<p>条件 !(score &gt;= 60 &amp;&amp; score &lt;= 100) 与下列哪个条件等价（ ）。</p>",
+      "explanation_html": "<p>德摩根律：否定“且”得到“或”，且每个子条件都要取反：score&gt;=60 取反为 score&lt;60，score&lt;=100 取反为 score&gt;100，等号方向不能写错。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 16,
+      "score": 2.0,
+      "answer": "True",
+      "content": "执行以下代码段，输出为 3。\n\n```cpp\ndouble x = 7 / 2;\ncout << x;\n```",
+      "options": [],
+      "uid": "q16",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出为 3。</p>\n<pre><code class=\"language-cpp\">double x = 7 / 2;\ncout &lt;&lt; x;\n</code></pre>",
+      "explanation_html": "<p>7/2 先按整数除法得到 3，再赋给 double，结果仍是 3，不会变成 3.5。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 17,
+      "score": 2.0,
+      "answer": "False",
+      "content": "执行以下代码段，输出为 1，因此可以用 a % 2 == 1 判断负数 a 是否为奇数。\n\n```cpp\nint a = -3;\ncout << (a % 2 == 1);\n```",
+      "options": [],
+      "uid": "q17",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出为 1，因此可以用 a % 2 == 1 判断负数 a 是否为奇数。</p>\n<pre><code class=\"language-cpp\">int a = -3;\ncout &lt;&lt; (a % 2 == 1);\n</code></pre>",
+      "explanation_html": "<p>负数取余的符号与被除数相同，-3%2=-1，比较结果为 0。判断奇数应看 a%2!=0。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 18,
+      "score": 2.0,
+      "answer": "False",
+      "content": "执行以下代码段，输出为字母 B。\n\n```cpp\nchar c = 'A';\ncout << c + 1;\n```",
+      "options": [],
+      "uid": "q18",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出为字母 B。</p>\n<pre><code class=\"language-cpp\">char c = 'A';\ncout &lt;&lt; c + 1;\n</code></pre>",
+      "explanation_html": "<p>c+1 是整数运算，结果类型为 int，输出 ASCII 码 66；要输出字母须先转换回 char。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 19,
+      "score": 2.0,
+      "answer": "True",
+      "content": "执行以下代码段，输出为 1。\n\n```cpp\nint cnt = 0;\ndo {\n    cnt++;\n} while (cnt < 0);\ncout << cnt;\n```",
+      "options": [],
+      "uid": "q19",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出为 1。</p>\n<pre><code class=\"language-cpp\">int cnt = 0;\ndo {\n    cnt++;\n} while (cnt &lt; 0);\ncout &lt;&lt; cnt;\n</code></pre>",
+      "explanation_html": "<p>do-while 先执行循环体再判断条件，即使条件一开始就不成立，循环体也至少执行一次。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 20,
+      "score": 2.0,
+      "answer": "False",
+      "content": "执行以下代码段，内层 break 会同时结束外层循环，输出为 1。\n\n```cpp\nint cnt = 0;\nfor (int i = 1; i <= 3; i++)\n    for (int j = 1; j <= 3; j++) {\n        if (j == 2) break;\n        cnt++;\n    }\ncout << cnt;\n```",
+      "options": [],
+      "uid": "q20",
+      "gradable": true,
+      "html": "<p>执行以下代码段，内层 break 会同时结束外层循环，输出为 1。</p>\n<pre><code class=\"language-cpp\">int cnt = 0;\nfor (int i = 1; i &lt;= 3; i++)\n    for (int j = 1; j &lt;= 3; j++) {\n        if (j == 2) break;\n        cnt++;\n    }\ncout &lt;&lt; cnt;\n</code></pre>",
+      "explanation_html": "<p>break 只跳出最内层循环，外层仍继续。每轮外层在 j=1 时计数一次，共 3 次，输出 3。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 21,
+      "score": 2.0,
+      "answer": "True",
+      "content": "执行以下代码段，输出为 9。\n\n```cpp\nint cnt = 0;\nfor (int i = 1; i < 10; i++) cnt++;\ncout << cnt;\n```",
+      "options": [],
+      "uid": "q21",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出为 9。</p>\n<pre><code class=\"language-cpp\">int cnt = 0;\nfor (int i = 1; i &lt; 10; i++) cnt++;\ncout &lt;&lt; cnt;\n</code></pre>",
+      "explanation_html": "<p>i 取 1 到 9，共 9 次；i&lt;10 与 i&lt;=10 差一次，这是典型的差一错误。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 22,
+      "score": 2.0,
+      "answer": "False",
+      "content": "执行以下代码段，输出为 1。\n\n```cpp\nint x = 5;\nif (x = 0) cout << 1;\nelse cout << 2;\n```",
+      "options": [],
+      "uid": "q22",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出为 1。</p>\n<pre><code class=\"language-cpp\">int x = 5;\nif (x = 0) cout &lt;&lt; 1;\nelse cout &lt;&lt; 2;\n</code></pre>",
+      "explanation_html": "<p>x=0 是赋值而非比较，把 x 改为 0，条件值为假，走 else 输出 2。比较应写 ==。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 23,
+      "score": 2.0,
+      "answer": "True",
+      "content": "执行以下代码段，输出为 3。\n\n```cpp\nint i;\nfor (i = 0; i < 3; i++);\ncout << i;\n```",
+      "options": [],
+      "uid": "q23",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出为 3。</p>\n<pre><code class=\"language-cpp\">int i;\nfor (i = 0; i &lt; 3; i++);\ncout &lt;&lt; i;\n</code></pre>",
+      "explanation_html": "<p>for 后面的分号使循环体为空语句，循环空转到 i=3 才结束，随后输出 3。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 24,
+      "score": 2.0,
+      "answer": "False",
+      "content": "执行以下代码段，输出为 1。\n\n```cpp\ncout << (0.1 + 0.2 == 0.3);\n```",
+      "options": [],
+      "uid": "q24",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出为 1。</p>\n<pre><code class=\"language-cpp\">cout &lt;&lt; (0.1 + 0.2 == 0.3);\n</code></pre>",
+      "explanation_html": "<p>浮点数有精度误差，0.1+0.2 的结果与 0.3 不完全相等，比较结果为 0。浮点相等判断通常要看差的绝对值是否足够小。</p>\n"
+    },
+    {
+      "type": "judge",
+      "id": 25,
+      "score": 2.0,
+      "answer": "True",
+      "content": "执行以下代码段，输出为 -3。\n\n```cpp\ncout << -7 / 2;\n```",
+      "options": [],
+      "uid": "q25",
+      "gradable": true,
+      "html": "<p>执行以下代码段，输出为 -3。</p>\n<pre><code class=\"language-cpp\">cout &lt;&lt; -7 / 2;\n</code></pre>",
+      "explanation_html": "<p>整数除法向零截断，-7/2 的商是 -3 而不是向下取整的 -4。</p>\n"
+    },
+    {
+      "type": "program",
+      "id": 26,
+      "score": 25.0,
+      "answer": "",
+      "content": "**试题名称：数位和大于数位积**\n\n> 时间限制：1.0 s | 内存限制：512.0 MB\n\n### 题目描述\n\n给定正整数 L 和 R，统计 L 到 R 之间（包括 L 和 R）满足“各位数字之和严格大于各位数字之积”的数的个数。\n\n例如，21 的各位数字之和为 3、之积为 2，满足条件；22 的各位数字之和为 4、之积为 4，不满足条件；101 的各位数字之和为 2、之积为 0，满足条件。\n\n### 输入格式\n\n输入一行，包含两个正整数 L 和 R。\n\n### 输出格式\n\n输出一行，一个整数，表示满足条件的数的个数。\n\n### 样例输入 #1\n\n```\n1 20\n```\n\n### 样例输出 #1\n\n```\n11\n```\n\n### 样例输入 #2\n\n```\n1 100\n```\n\n### 样例输出 #2\n\n```\n27\n```\n\n### 说明/提示\n\n样例 1 中满足条件的数是 10、11、12、13、14、15、16、17、18、19、20，共 11 个。\n\n样例 2 中满足条件的数是 10、11、12、13、14、15、16、17、18、19、20、21、30、31、40、41、50、51、60、61、70、71、80、81、90、91、100，共 27 个。\n\n数据范围：1 ≤ L ≤ R ≤ 10000000。\n\n注意：一位数的数位和等于数位积，不满足“严格大于”；只要某一位是 0，数位积就是 0。",
+      "options": [],
+      "section": "GESP 编程操作题",
+      "uid": "q26",
+      "gradable": false,
+      "html": "<p><strong>试题名称：数位和大于数位积</strong></p>\n<blockquote>\n<p>时间限制：1.0 s | 内存限制：512.0 MB</p>\n</blockquote>\n<h3>题目描述</h3>\n<p>给定正整数 L 和 R，统计 L 到 R 之间（包括 L 和 R）满足“各位数字之和严格大于各位数字之积”的数的个数。</p>\n<p>例如，21 的各位数字之和为 3、之积为 2，满足条件；22 的各位数字之和为 4、之积为 4，不满足条件；101 的各位数字之和为 2、之积为 0，满足条件。</p>\n<h3>输入格式</h3>\n<p>输入一行，包含两个正整数 L 和 R。</p>\n<h3>输出格式</h3>\n<p>输出一行，一个整数，表示满足条件的数的个数。</p>\n<h3>样例输入 #1</h3>\n<pre><code>1 20\n</code></pre>\n<h3>样例输出 #1</h3>\n<pre><code>11\n</code></pre>\n<h3>样例输入 #2</h3>\n<pre><code>1 100\n</code></pre>\n<h3>样例输出 #2</h3>\n<pre><code>27\n</code></pre>\n<h3>说明/提示</h3>\n<p>样例 1 中满足条件的数是 10、11、12、13、14、15、16、17、18、19、20，共 11 个。</p>\n<p>样例 2 中满足条件的数是 10、11、12、13、14、15、16、17、18、19、20、21、30、31、40、41、50、51、60、61、70、71、80、81、90、91、100，共 27 个。</p>\n<p>数据范围：1 ≤ L ≤ R ≤ 10000000。</p>\n<p>注意：一位数的数位和等于数位积，不满足“严格大于”；只要某一位是 0，数位积就是 0。</p>",
+      "explanation_html": "<p>思路：枚举 L 到 R 的每个数，用取余和整除逐位拆出各位数字，累加数位和并连乘数位积，比较后计数。含 0 的数积为 0、和为正，一定满足；一位数和与积相等，不计数。范围上限为一千万，逐个枚举拆位足够快。</p>\n"
+    },
+    {
+      "type": "program",
+      "id": 27,
+      "score": 25.0,
+      "answer": "",
+      "content": "**试题名称：空心菱形**\n\n> 时间限制：1.0 s | 内存限制：512.0 MB\n\n### 题目描述\n\n输入一个奇数 n，输出一个由星号组成的空心菱形图案，共 n 行。\n\n图案的中心列是第 (n+1)/2 列（列从 1 开始数）。第 i 行（行从 1 开始数）中，星号到中心列的距离为 d = (n-1)/2 - |i - (n+1)/2|：当 d=0 时，该行只有一个星号，位于中心列；当 d>0 时，该行有两个星号，分别位于中心列左侧 d 列和右侧 d 列，其余位置为空格。菱形内部不填充星号。\n\n每行末尾不要输出多余的空格。\n\n### 输入格式\n\n输入一行，一个奇数 n。\n\n### 输出格式\n\n输出 n 行空心菱形图案，每行行尾无多余空格。\n\n### 样例输入 #1\n\n```\n5\n```\n\n### 样例输出 #1\n\n```\n  *\n * *\n*   *\n * *\n  *\n```\n\n### 样例输入 #2\n\n```\n3\n```\n\n### 样例输出 #2\n\n```\n *\n* *\n *\n```\n\n### 说明/提示\n\n样例 1 中 n=5：最宽的一行是第 3 行，两个星号分别在第 1 列和第 5 列，中间有 3 个空格；第 2 行和第 4 行的星号在第 2 列和第 4 列，行尾不加空格，所以这两行长度为 4。\n\n数据范围：3 ≤ n ≤ 99，n 为奇数。",
+      "options": [],
+      "section": "GESP 编程操作题",
+      "uid": "q27",
+      "gradable": false,
+      "html": "<p><strong>试题名称：空心菱形</strong></p>\n<blockquote>\n<p>时间限制：1.0 s | 内存限制：512.0 MB</p>\n</blockquote>\n<h3>题目描述</h3>\n<p>输入一个奇数 n，输出一个由星号组成的空心菱形图案，共 n 行。</p>\n<p>图案的中心列是第 (n+1)/2 列（列从 1 开始数）。第 i 行（行从 1 开始数）中，星号到中心列的距离为 d = (n-1)/2 - |i - (n+1)/2|：当 d=0 时，该行只有一个星号，位于中心列；当 d&gt;0 时，该行有两个星号，分别位于中心列左侧 d 列和右侧 d 列，其余位置为空格。菱形内部不填充星号。</p>\n<p>每行末尾不要输出多余的空格。</p>\n<h3>输入格式</h3>\n<p>输入一行，一个奇数 n。</p>\n<h3>输出格式</h3>\n<p>输出 n 行空心菱形图案，每行行尾无多余空格。</p>\n<h3>样例输入 #1</h3>\n<pre><code>5\n</code></pre>\n<h3>样例输出 #1</h3>\n<pre><code>  *\n * *\n*   *\n * *\n  *\n</code></pre>\n<h3>样例输入 #2</h3>\n<pre><code>3\n</code></pre>\n<h3>样例输出 #2</h3>\n<pre><code> *\n* *\n *\n</code></pre>\n<h3>说明/提示</h3>\n<p>样例 1 中 n=5：最宽的一行是第 3 行，两个星号分别在第 1 列和第 5 列，中间有 3 个空格；第 2 行和第 4 行的星号在第 2 列和第 4 列，行尾不加空格，所以这两行长度为 4。</p>\n<p>数据范围：3 ≤ n ≤ 99，n 为奇数。</p>",
+      "explanation_html": "<p>思路：逐行处理。先算出中心列和该行星号到中心列的距离 d，再逐列输出：列号恰好在中心列左右 d 处时输出星号，否则输出空格；只输出到最右侧星号为止，避免行尾空格。上下两半行关于中间行对称，距离先增大后减小。</p>\n"
+    }
+  ],
+  "id": "gesp二级_卷7",
+  "warnings": [],
+  "objective_score": 50.0,
+  "version": "1b2dec8c350252fd"
+}
